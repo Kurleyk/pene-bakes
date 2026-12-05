@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Pene Bakes — Authentic Guyanese &amp; Caribbean Baking</title>
-<meta name="description" content="Pene Bakes bakes authentic Guyanese &amp; Caribbean treats fresh every week — pine tarts, cheese rolls, black cake, salara and more. Order online for pickup or delivery." />
+<title>Pene Bakes — Guyanese Black Cake &amp; Caribbean Baking | St. Albans, Queens NY</title>
+<meta name="description" content="Pene Bakes bakes authentic Guyanese &amp; Caribbean treats fresh every week — pine tarts, cheese rolls, black cake, salara and more. Order online for pickup in St. Albans, Queens — now taking Christmas black cake pre-orders." />
+<link rel="icon" href="/clients/pene_bakes/icon.svg" type="image/svg+xml" />
+<meta property="og:title" content="Pene Bakes — Guyanese &amp; Caribbean Bakery" />
+<meta property="og:description" content="Traditional Guyanese black cake, pine tarts, cheese rolls and more. Christmas black cake pre-orders now open." />
+<meta property="og:image" content="https://digital.arkosic.eu/clients/pene_bakes/images/black-cake-slice.jpg" />
+<meta property="og:type" content="website" />
 <meta name="theme-color" content="#14532d" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -230,6 +235,38 @@
     .grid,.cater-grid{grid-template-columns:1fr}
     .section{padding:52px 0}
   }
+
+  /* Christmas + checkout additions */
+  .xmas{background:linear-gradient(135deg,#7a1f1a,#c0392b);color:#fff}
+  .xmas .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;padding:56px 0}
+  .xmas img{width:100%;height:360px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .xmas h2{color:#fff;margin:6px 0 12px}
+  .xmas .eyebrow{color:var(--gold-soft)}
+  .xmas p{color:#fde8e4}
+  .sizes{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 22px}
+  .sizes div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 14px;min-width:120px}
+  .sizes b{display:block;font-family:"Fraunces",serif;font-size:20px}
+  .sizes span{font-size:13px;color:#fde8e4}
+  .card.seasonal{outline:2px solid #c0392b}
+  .serves{font-size:13px;color:var(--muted);margin:-4px 0 8px}
+  .price small{font-size:12px;color:var(--muted);font-family:"Nunito Sans",sans-serif}
+  form.checkout label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+  form.checkout input:not([type=radio]),form.checkout textarea,form.checkout select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;margin-bottom:14px;background:#fff}
+  .pays{border:none;padding:0;margin:6px 0 10px}
+  .pays legend{font-weight:700;font-size:14px;margin-bottom:8px}
+  .pay-opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;background:#fff;cursor:pointer}
+  .pay-opt b{display:block;font-size:15px}
+  .pay-opt small{color:var(--muted);font-size:13px}
+  .pay-opt.off{opacity:.5;cursor:not-allowed}
+  .form-err{color:var(--red);font-weight:700;font-size:14px;min-height:1em}
+  .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+  .btn-ghost-dark{background:none;border:none;color:var(--muted);margin-top:8px;cursor:pointer;font-weight:700}
+  .qr{width:220px;max-width:100%;border-radius:12px;border:1px solid var(--line)}
+  .privacy{background:#fff;border-top:1px solid var(--line)}
+  .privacy .wrap{max-width:820px}
+  .privacy p,.privacy li{color:var(--muted);font-size:15px}
+  footer.site .legal a{display:inline;margin:0 6px}
+  @media(max-width:900px){.xmas .wrap{grid-template-columns:1fr}.xmas img{height:260px}}
 </style>
 </head>
 <body>
@@ -260,15 +297,15 @@
         <h1>Baked with love, the way home tastes.</h1>
         <p class="lead">Pine tarts, cheese rolls, black cake and salara — made fresh every week from family recipes passed down through generations.</p>
         <div class="hero-cta">
-          <a href="#menu" class="btn btn-gold">Order Online</a>
-          <a href="#about" class="btn btn-ghost">Our Story</a>
+          <a href="#christmas" class="btn btn-gold">Pre-order Black Cake</a>
+          <a href="#menu" class="btn btn-ghost">See the Menu</a>
         </div>
       </div>
       <div class="hero-media">
-        <img src="/clients/pene_bakes/images/hero-bakery.png" alt="A spread of freshly baked Guyanese and Caribbean pastries on a wooden table" />
+        <img src="/clients/pene_bakes/images/hero-bakery.jpg" alt="A spread of freshly baked Guyanese and Caribbean pastries on a wooden table" />
         <div class="hero-badge">
           <span class="dot" aria-hidden="true">&#9733;</span>
-          <div><b>Fresh every week</b><span>Bake day is Friday</span></div>
+          <div><b>Christmas orders open</b><span>Black cake in 6", 10" &amp; 12"</span></div>
         </div>
       </div>
     </div>
@@ -278,11 +315,30 @@
   <div class="strip">
     <div class="wrap">
       <span>&#127838; Small-batch &amp; handmade</span>
-      <span>&#128230; Local pickup &amp; delivery</span>
+      <span>&#128205; Pickup in St. Albans, Queens</span>
       <span>&#127874; Custom celebration cakes</span>
       <span>&#127869; Catering for any occasion</span>
     </div>
   </div>
+
+  <!-- Christmas -->
+  <section class="xmas" id="christmas">
+    <div class="wrap">
+      <img src="/clients/pene_bakes/images/black-cake-slice.jpg" alt="Guyanese black cake with a slice cut and served on a plate" />
+      <div>
+        <span class="eyebrow">&#127876; Christmas pre-orders</span>
+        <h2>Traditional Guyanese Black Cake</h2>
+        <p>Dark, rich and rum-soaked, baked the way it&apos;s been made for generations. Three sizes, so there&apos;s one for every table.</p>
+        <div class="sizes">
+          <div><b>6&quot;</b><span>Perfect for a couple</span></div>
+          <div><b>10&quot;</b><span>Perfect for the family</span></div>
+          <div><b>12&quot;</b><span>Perfect for a large gathering</span></div>
+        </div>
+        <p style="font-size:14px">Collection dates: <b>TBC</b> &middot; Last order date: <b>TBC</b> &middot; Contains alcohol (rum).</p>
+        <a href="#menu" class="btn btn-gold" id="xmasCta">Pre-order now</a>
+      </div>
+    </div>
+  </section>
 
   <!-- Menu / Order -->
   <section class="section" id="menu">
@@ -301,7 +357,7 @@
   <div class="about-wrap" id="about">
     <section class="section">
       <div class="wrap split">
-        <img src="/clients/pene_bakes/images/black-cake.png" alt="A rich Guyanese black cake on a stand with one slice cut" />
+        <img src="/clients/pene_bakes/images/black-cake.jpg" alt="A rich Guyanese black cake on a stand with one slice cut" />
         <div>
           <span class="eyebrow">Our Story</span>
           <h2>A taste of the Caribbean, from our family to yours</h2>
@@ -356,19 +412,19 @@
         <div>
           <div class="info-item">
             <span class="ic" aria-hidden="true">&#128205;</span>
-            <div><b>Pickup Location</b><span>Collections available on bake day &mdash; address shared on order.</span></div>
+            <div><b>Pickup Location</b><span>193-19 Linden Blvd, St. Albans, NY 11412</span></div>
           </div>
           <div class="info-item">
             <span class="ic" aria-hidden="true">&#9742;</span>
-            <div><b>Call or WhatsApp</b><span>+44 7000 000000</span></div>
+            <div><b>Call</b><span><a href="tel:+17183416660" style="color:inherit">(718) 341-6660</a></span></div>
           </div>
           <div class="info-item">
             <span class="ic" aria-hidden="true">&#9993;</span>
-            <div><b>Email</b><span>hello@penebakes.com</span></div>
+            <div><b>Email</b><span>Use the form &mdash; your message comes straight to us.</span></div>
           </div>
           <div class="info-item">
             <span class="ic" aria-hidden="true">&#128337;</span>
-            <div><b>Bake &amp; Collection Days</b><span>Fridays &amp; Saturdays, 9am &ndash; 4pm</span></div>
+            <div><b>Bake &amp; Collection Days</b><span>TBC &mdash; confirmed with every order</span></div>
           </div>
         </div>
         <form class="contact" id="contactForm">
@@ -377,10 +433,28 @@
           <label for="cemail">Email</label>
           <input id="cemail" name="email" type="email" placeholder="you@email.com" required />
           <label for="cmsg">Message</label>
-          <textarea id="cmsg" name="message" rows="4" placeholder="Tell us what you&apos;d like to order or ask..." required></textarea>
+          <textarea id="cmsg" name="message" rows="4" maxlength="3000" placeholder="Tell us what you&apos;d like to order or ask..." required></textarea>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p class="form-err" id="contactErr" role="alert"></p>
           <button type="submit" class="btn btn-green" style="width:100%;justify-content:center">Send Message</button>
         </form>
       </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section privacy" id="privacy">
+    <div class="wrap">
+      <span class="eyebrow">Privacy notice</span>
+      <h2>How we use your details</h2>
+      <p>When you place an order or send us a message, we collect your name, email address, and (if you choose) your phone number, collection preference and notes. We use them only to prepare, confirm and collect your order or to answer your message.</p>
+      <ul>
+        <li>We don&apos;t sell or share your details for marketing, and we don&apos;t send newsletters unless you ask.</li>
+        <li>Card payments are handled securely by Stripe — we never see or store your card number.</li>
+        <li>Your order details are stored securely with our hosting and email providers, who process them only on our behalf.</li>
+        <li>We keep order records for as long as needed for our business and tax records, then delete them.</li>
+        <li>To see, correct or delete your details, contact us using the form above or call us.</li>
+      </ul>
     </div>
   </section>
 
@@ -404,10 +478,11 @@
         <h4>Order</h4>
         <a href="#menu">Shop Pastries</a>
         <a href="#catering">Celebration Cakes</a>
+        <a href="#christmas">Christmas Black Cake</a>
         <a href="#contact">Bulk Orders</a>
       </div>
     </div>
-    <div class="foot-bottom">Pene Bakes &bull; A Peneteco Company &bull; &copy; <span id="year"></span></div>
+    <div class="foot-bottom">Pene Bakes &bull; A Peneteco Company &bull; &copy; <span id="year"></span> <span class="legal"><a href="#privacy">Privacy</a></span></div>
   </div>
 </footer>
 
@@ -426,48 +501,57 @@
 
 <script>
 (function(){
-  var CURRENCY = "£";
-  var PRODUCTS = [
-    {id:"pine-tarts", name:"Pine Tarts", cat:"Pastries", price:1.50, img:"/clients/pene_bakes/images/pine-tarts.png", tag:"Bestseller", desc:"Golden pastry pockets filled with sweet, spiced pineapple jam. A true Guyanese classic."},
-    {id:"cheese-rolls", name:"Cheese Rolls", cat:"Pastries", price:1.80, img:"/clients/pene_bakes/images/cheese-rolls.png", tag:"Fresh &amp; flaky", desc:"Buttery, flaky puff pastry wrapped around sharp cheddar. Best warm."},
-    {id:"salara", name:"Salara (Coconut Roll)", cat:"Breads", price:3.20, img:"/clients/pene_bakes/images/salara.png", tag:"", desc:"Soft swirled bread filled with bright red sweetened coconut."},
-    {id:"tennis-rolls", name:"Tennis Rolls", cat:"Breads", price:2.60, img:"/clients/pene_bakes/images/tennis-rolls.png", tag:"Pack of 6", desc:"Soft, lightly sweet glazed bread rolls — a breakfast favourite."},
-    {id:"black-cake", name:"Guyanese Black Cake", cat:"Cakes", price:18.00, img:"/clients/pene_bakes/images/black-cake.png", tag:"For celebrations", desc:"Rich, dark and moist rum-soaked fruit cake. Perfect for any occasion."},
-    {id:"cassava-pone", name:"Cassava Pone", cat:"Cakes", price:4.50, img:"/clients/pene_bakes/images/cassava-pone.png", tag:"", desc:"Dense, chewy spiced cassava and coconut bake, cut into squares."}
-  ];
-  var CATS = ["All","Pastries","Breads","Cakes"];
+  var BASE = "/clients/pene_bakes";
+  var PRODUCTS = [], CATS = ["All"], PAY = {card:false, qr:false, qrLabel:""}, XMAS = {};
   var cart = {}; // id -> qty
   var activeCat = "All";
+  var busy = false;
 
   var $ = function(s){return document.querySelector(s)};
-  function money(n){return CURRENCY + n.toFixed(2)}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function money(c){return c==null ? "$ —" : "$" + (c/100).toFixed(2)}
   function find(id){for(var i=0;i<PRODUCTS.length;i++){if(PRODUCTS[i].id===id)return PRODUCTS[i]}return null}
 
-  /* Render filters */
+  /* Load the live catalog (prices are set on the server) */
+  function load(){
+    fetch(BASE + "/api/catalog", {cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+      PRODUCTS = d.products || []; PAY = d.payments || PAY; XMAS = d.christmas || {};
+      try { cart = JSON.parse(sessionStorage.getItem("pb_cart")||"{}") || {}; } catch(e){ cart = {}; }
+      for (var k in cart) { if(!find(k)) delete cart[k]; }
+      var seen = {}; CATS = ["All"];
+      PRODUCTS.forEach(function(p){ if(!seen[p.cat]){ seen[p.cat]=1; CATS.push(p.cat); } });
+      if (seen["Christmas"]) activeCat = "Christmas";
+      renderFilters(); renderMenu(); renderCart(); updateCount(); returnFromPayment();
+    }).catch(function(){
+      $("#menuGrid").innerHTML = '<p class="empty">Our menu couldn&#39;t load just now — please refresh, or call us to order.</p>';
+    });
+  }
+  function save(){ try { sessionStorage.setItem("pb_cart", JSON.stringify(cart)); } catch(e){} }
+
   function renderFilters(){
     var f = $("#filters"); f.innerHTML = "";
     CATS.forEach(function(c){
       var b = document.createElement("button");
       b.className = "chip" + (c===activeCat?" active":"");
-      b.textContent = c;
+      b.textContent = c === "Christmas" ? "🎄 Christmas" : c;
       b.setAttribute("role","tab");
       b.onclick = function(){ activeCat = c; renderFilters(); renderMenu(); };
       f.appendChild(b);
     });
   }
 
-  /* Render menu */
   function renderMenu(){
     var g = $("#menuGrid"); g.innerHTML = "";
     PRODUCTS.filter(function(p){return activeCat==="All"||p.cat===activeCat}).forEach(function(p){
       var card = document.createElement("article");
-      card.className = "card";
+      card.className = "card" + (p.seasonal ? " seasonal" : "");
       card.innerHTML =
-        '<div class="thumb"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy" />'+
-        (p.tag?'<span class="tag">'+p.tag+'</span>':'')+'</div>'+
-        '<div class="body"><h3>'+p.name+'</h3><p>'+p.desc+'</p>'+
-        '<div class="row"><span class="price">'+money(p.price)+'</span>'+
-        '<button class="btn btn-gold add" data-add="'+p.id+'">Add to cart</button></div></div>';
+        '<div class="thumb"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy" />'+
+        (p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+'</div>'+
+        '<div class="body"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+
+        (p.seasonal ? '<p class="serves">Serves: '+(p.serves?esc(p.serves):'TBC')+'</p>' : '')+
+        '<div class="row"><span class="price">'+money(p.price)+(p.price==null?' <small>TBC</small>':'')+'</span>'+
+        '<button class="btn btn-gold add" data-add="'+esc(p.id)+'">'+(p.seasonal?'Pre-order':'Add to cart')+'</button></div></div>';
       g.appendChild(card);
     });
     g.querySelectorAll("[data-add]").forEach(function(btn){
@@ -475,114 +559,179 @@
     });
   }
 
-  /* Cart logic */
   function addToCart(id){
-    cart[id] = (cart[id]||0) + 1;
-    updateCount(); renderCart();
-    var p = find(id);
-    showToast(p.name + " added to cart");
+    cart[id] = Math.min((cart[id]||0) + 1, 50);
+    save(); updateCount(); renderCart();
+    showToast(find(id).name + " added to cart");
   }
   function setQty(id, q){
-    if(q<=0){ delete cart[id]; } else { cart[id]=q; }
-    updateCount(); renderCart();
+    if(q<=0){ delete cart[id]; } else { cart[id]=Math.min(q,50); }
+    save(); updateCount(); renderCart();
   }
   function count(){var t=0;for(var k in cart){t+=cart[k]}return t}
-  function subtotal(){var t=0;for(var k in cart){t+=find(k).price*cart[k]}return t}
+  function allPriced(){for(var k in cart){if(find(k).price==null)return false}return true}
+  function hasSeasonal(){for(var k in cart){if(find(k).seasonal)return true}return false}
+  function subtotal(){ if(!allPriced()) return null; var t=0;for(var k in cart){t+=find(k).price*cart[k]}return t}
 
   function updateCount(){
     var c = count(); var el = $("#cartCount");
     el.textContent = c; el.style.display = c>0 ? "grid" : "none";
   }
 
+  /* Step 1: cart */
   function renderCart(){
+    $("#drawerTitle").textContent = "Your Order";
     var body = $("#drawerBody"), foot = $("#drawerFoot");
     var keys = Object.keys(cart);
     if(keys.length===0){
-      body.innerHTML = '<div class="empty"><div class="big" aria-hidden="true">&#127837;</div><p>Your cart is empty.<br>Add some fresh bakes to get started!</p></div>';
-      foot.innerHTML = '<button class="btn btn-ghost" id="keepShopping">Browse the Menu</button>';
-      $("#keepShopping").onclick = closeCart;
-      return;
+      body.innerHTML = '<div class="empty"><div class="big">&#129369;</div><p>Your cart is empty.<br>Add something delicious from the menu.</p></div>';
+      foot.innerHTML = ''; return;
     }
     var html = "";
     keys.forEach(function(id){
       var p = find(id), q = cart[id];
-      html +=
-        '<div class="cart-item">'+
-          '<img src="'+p.img+'" alt="'+p.name+'" />'+
-          '<div>'+
-            '<div class="ci-name">'+p.name+'</div>'+
-            '<div class="ci-price">'+money(p.price)+' each</div>'+
-            '<div class="qty"><button data-dec="'+id+'" aria-label="Decrease">&minus;</button>'+
-            '<span>'+q+'</span><button data-inc="'+id+'" aria-label="Increase">+</button></div>'+
-          '</div>'+
-          '<div><div class="ci-line">'+money(p.price*q)+'</div>'+
-          '<button class="remove" data-rm="'+id+'">Remove</button></div>'+
-        '</div>';
+      html += '<div class="cart-item"><img src="'+esc(p.img)+'" alt="" />'+
+        '<div><div class="ci-name">'+esc(p.name)+'</div><div class="ci-price">'+money(p.price)+' each</div>'+
+        '<div class="qty"><button data-dec="'+esc(id)+'" aria-label="Decrease">&minus;</button><span>'+q+'</span><button data-inc="'+esc(id)+'" aria-label="Increase">+</button></div></div>'+
+        '<div class="ci-line">'+money(p.price==null?null:p.price*q)+'<button class="remove" data-rm="'+esc(id)+'">Remove</button></div></div>';
     });
     body.innerHTML = html;
     body.querySelectorAll("[data-inc]").forEach(function(b){b.onclick=function(){setQty(b.getAttribute("data-inc"),cart[b.getAttribute("data-inc")]+1)}});
     body.querySelectorAll("[data-dec]").forEach(function(b){b.onclick=function(){setQty(b.getAttribute("data-dec"),cart[b.getAttribute("data-dec")]-1)}});
     body.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){setQty(b.getAttribute("data-rm"),0)}});
-
     var sub = subtotal();
     foot.innerHTML =
-      '<div class="totals"><span>Subtotal</span><span>'+money(sub)+'</span></div>'+
       '<div class="totals grand"><span>Total</span><span>'+money(sub)+'</span></div>'+
-      '<button class="btn btn-gold" id="checkout">Checkout &bull; '+money(sub)+'</button>'+
-      '<p class="note">Pay on collection. We&apos;ll confirm your pickup time by message.</p>';
-    $("#checkout").onclick = checkout;
+      (sub==null ? '<p class="note" style="margin-top:-8px">Some prices are being confirmed — we&#39;ll email your final total before baking.</p>' : '')+
+      '<button class="btn btn-gold" id="toDetails">Continue to checkout</button>';
+    $("#toDetails").onclick = renderDetails;
   }
 
-  function checkout(){
-    var keys = Object.keys(cart);
-    if(keys.length===0) return;
-    var sub = subtotal();
-    var rows = keys.map(function(id){
-      var p=find(id),q=cart[id];
-      return '<div class="r-row"><span>'+q+' &times; '+p.name+'</span><span>'+money(p.price*q)+'</span></div>';
-    }).join("");
-    $("#drawerTitle").textContent = "Order Confirmed";
-    $("#drawerBody").innerHTML =
-      '<div class="confirm">'+
-        '<div class="check" aria-hidden="true">&#10003;</div>'+
-        '<h3>Thank you for your order!</h3>'+
-        '<p>We&apos;ve received it and will confirm your collection time shortly.</p>'+
-        '<div class="receipt">'+rows+
-          '<div class="r-row tot"><span>Total</span><span>'+money(sub)+'</span></div>'+
-        '</div>'+
-      '</div>';
-    $("#drawerFoot").innerHTML = '<button class="btn btn-green" id="done" style="width:100%;justify-content:center">Continue Browsing</button>';
-    $("#done").onclick = function(){
-      cart = {}; updateCount();
-      $("#drawerTitle").textContent = "Your Order";
-      renderCart(); closeCart();
+  /* Step 2: details + payment choice */
+  function renderDetails(){
+    $("#drawerTitle").textContent = "Your Details";
+    var priced = allPriced();
+    var cardOk = PAY.card && priced, qrOk = PAY.qr;
+    var dates = (XMAS.collectionDates||[]);
+    var dateField = hasSeasonal()
+      ? (dates.length
+          ? '<label for="oDate">Christmas collection date</label><select id="oDate" required><option value="">Choose a date</option>'+dates.map(function(d){return '<option>'+esc(d)+'</option>'}).join("")+'</select>'
+          : '<p class="note" style="text-align:left">&#127876; Christmas collection dates: <b>TBC</b> — we&#39;ll confirm your date by email.</p>')
+      : '<label for="oDate">Preferred collection day (optional)</label><input id="oDate" maxlength="60" placeholder="e.g. Friday afternoon" />';
+    var opt = function(v,label,sub,on){
+      return '<label class="pay-opt'+(on?'':' off')+'"><input type="radio" name="pay" value="'+v+'"'+(on?'':' disabled')+' />'+
+        '<span><b>'+label+'</b><small>'+sub+'</small></span></label>';
     };
-    showToast("Order placed — thank you!");
+    $("#drawerBody").innerHTML =
+      '<form class="checkout" id="orderForm" novalidate>'+
+      '<label for="oName">Full name</label><input id="oName" required maxlength="120" autocomplete="name" />'+
+      '<label for="oEmail">Email</label><input id="oEmail" type="email" required maxlength="200" autocomplete="email" />'+
+      '<label for="oPhone">Phone (optional)</label><input id="oPhone" type="tel" maxlength="40" autocomplete="tel" />'+
+      dateField+
+      '<label for="oNotes">Notes (optional)</label><textarea id="oNotes" rows="2" maxlength="1000" placeholder="Allergies, message on the cake, etc."></textarea>'+
+      '<input class="hp" id="oWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" />'+
+      '<fieldset class="pays"><legend>How would you like to pay?</legend>'+
+        opt("card","Pay now by card","Card, Apple Pay or Google Pay"+(PAY.card&&!priced?" — available once prices are confirmed":(PAY.card?"":" — coming soon")),cardOk)+
+        opt("qr","Pay by QR code"+(PAY.qrLabel?" ("+esc(PAY.qrLabel)+")":""),qrOk?"Scan and pay from your phone":"Coming soon",qrOk)+
+        opt("collection","Pay on collection","Cash or card when you pick up",true)+
+      '</fieldset>'+
+      '<p class="note" style="text-align:left">By ordering you agree to us using your details to prepare and confirm your order — see our <a href="#privacy" class="plink">privacy notice</a>.</p>'+
+      '<p class="form-err" id="orderErr" role="alert"></p>'+
+      '</form>';
+    var first = document.querySelector('input[name="pay"]:not([disabled])'); if(first) first.checked = true;
+    $("#drawerFoot").innerHTML =
+      '<div class="totals grand"><span>Total</span><span>'+money(subtotal())+'</span></div>'+
+      '<button class="btn btn-gold" id="placeOrder">Place order</button>'+
+      '<button class="btn btn-ghost-dark" id="backCart">Back to cart</button>';
+    $("#backCart").onclick = renderCart;
+    $("#placeOrder").onclick = placeOrder;
+    document.querySelectorAll(".plink").forEach(function(a){ a.onclick = closeCart; });
   }
 
-  /* Drawer open/close */
+  function placeOrder(){
+    if (busy) return;
+    var err = $("#orderErr"); err.textContent = "";
+    var name = $("#oName").value.trim(), email = $("#oEmail").value.trim();
+    var pay = (document.querySelector('input[name="pay"]:checked')||{}).value;
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Please enter your name and a valid email."; return; }
+    var dateEl = $("#oDate");
+    if (dateEl && dateEl.tagName === "SELECT" && !dateEl.value) { err.textContent = "Please choose a collection date."; return; }
+    if (!pay) { err.textContent = "Please choose how you'd like to pay."; return; }
+    busy = true; var btn = $("#placeOrder"); btn.disabled = true; btn.textContent = "Placing order…";
+    fetch(BASE + "/api/order", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({
+      type:"order", name:name, email:email, phone:$("#oPhone").value, notes:$("#oNotes").value,
+      collection_date: dateEl ? dateEl.value : "", website: $("#oWebsite").value, payment_method: pay,
+      items: Object.keys(cart).map(function(id){return {id:id, qty:cart[id]}})
+    })}).then(function(r){return r.json().then(function(j){return {ok:r.ok, j:j}})}).then(function(res){
+      if (!res.ok || !res.j.ok) throw new Error(res.j.error || "Something went wrong.");
+      if (res.j.redirect) { window.location.href = res.j.redirect; return; }
+      showConfirmation(res.j.ref, pay);
+    }).catch(function(e){
+      err.textContent = e.message || "We couldn't place your order. Please try again or call us.";
+    }).then(function(){ busy = false; var b = $("#placeOrder"); if(b){ b.disabled = false; b.textContent = "Place order"; } });
+  }
+
+  /* Step 3: confirmation */
+  function showConfirmation(ref, pay){
+    var rows = Object.keys(cart).map(function(id){
+      var p=find(id),q=cart[id];
+      return '<div class="r-row"><span>'+q+' &times; '+esc(p.name)+'</span><span>'+money(p.price==null?null:p.price*q)+'</span></div>';
+    }).join("");
+    var payMsg = pay === "card" ? "Payment received — thank you!"
+      : pay === "qr" ? 'Scan the QR code below to pay, and use <b>'+esc(ref)+'</b> as the payment note so we can match it to your order.'
+      : "You'll pay when you collect your order.";
+    $("#drawerTitle").textContent = "Order Received";
+    $("#drawerBody").innerHTML =
+      '<div class="confirm"><div class="check" aria-hidden="true">&#10003;</div>'+
+      '<h3>Thank you for your order!</h3><p>Your order number is <b>'+esc(ref)+'</b>. We&#39;ll confirm your collection time by email.</p>'+
+      (rows ? '<div class="receipt">'+rows+'<div class="r-row tot"><span>Total</span><span>'+money(subtotal())+'</span></div></div>' : '')+
+      '<p>'+payMsg+'</p>'+
+      (pay === "qr" ? '<img class="qr" src="'+BASE+'/images/pay-qr.png" alt="Payment QR code" onerror="this.replaceWith(Object.assign(document.createElement(\'p\'),{textContent:\'We will email you the payment QR code.\'}))" />' : '')+
+      '</div>';
+    $("#drawerFoot").innerHTML = '<button class="btn btn-green" id="done">Continue Browsing</button>';
+    cart = {}; save(); updateCount();
+    $("#done").onclick = function(){ renderCart(); closeCart(); };
+    openCart();
+  }
+
+  function returnFromPayment(){
+    var q = new URLSearchParams(location.search);
+    if (q.get("paid")) { showConfirmation(q.get("paid"), "card"); history.replaceState(null, "", location.pathname); }
+    else if (q.get("cancelled")) { showToast("Payment cancelled — your cart is still here."); history.replaceState(null, "", location.pathname); }
+  }
+
   function openCart(){ $("#drawer").classList.add("open"); $("#overlay").classList.add("open"); $("#drawer").setAttribute("aria-hidden","false"); }
   function closeCart(){ $("#drawer").classList.remove("open"); $("#overlay").classList.remove("open"); $("#drawer").setAttribute("aria-hidden","true"); }
 
-  /* Toast */
   var toastTimer;
   function showToast(msg){
     var t = $("#toast"); t.textContent = msg; t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
   }
 
-  /* Wire up */
-  $("#openCart").onclick = openCart;
+  $("#openCart").onclick = function(){ renderCart(); openCart(); };
   $("#closeCart").onclick = closeCart;
   $("#overlay").onclick = closeCart;
   document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeCart(); });
-  $("#contactForm").addEventListener("submit", function(e){
-    e.preventDefault(); e.target.reset(); showToast("Message sent — we&apos;ll be in touch!");
-  });
-  $("#year").textContent = new Date().getFullYear();
 
-  renderFilters(); renderMenu(); renderCart(); updateCount();
+  /* Contact form — sends a real message */
+  var sending = false;
+  $("#contactForm").addEventListener("submit", function(e){
+    e.preventDefault(); if (sending) return;
+    var f = e.target, btn = f.querySelector("button"), msgEl = $("#contactErr");
+    msgEl.textContent = ""; sending = true; btn.disabled = true; btn.textContent = "Sending…";
+    fetch(BASE + "/api/order", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({
+      type:"message", name:f.name.value, email:f.email.value, message:f.message.value, website:f.website.value
+    })}).then(function(r){return r.json()}).then(function(j){
+      if (!j.ok) throw new Error(j.error);
+      f.reset(); showToast("Message sent — we'll be in touch!");
+    }).catch(function(err){ msgEl.textContent = err.message || "Sorry, your message didn't send. Please try again."; })
+    .then(function(){ sending = false; btn.disabled = false; btn.textContent = "Send Message"; });
+  });
+
+  $("#year").textContent = new Date().getFullYear();
+  load();
 })();
 </script>
 </body>

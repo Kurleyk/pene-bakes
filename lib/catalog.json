@@ -1,0 +1,19 @@
+{
+  "_note": "Single source of truth for products and prices. Price in USD cents; null = price to be confirmed (TBC). Card payment is only offered when every item in the cart has a price.",
+  "currency": "USD",
+  "christmas": {
+    "collectionDates": [],
+    "orderDeadline": null,
+    "note": "Christmas collection dates to be confirmed — we'll confirm your date by email."
+  },
+  "products": [
+    { "id": "xmas-black-cake-6",  "name": "Christmas Black Cake — 6\"",  "cat": "Christmas", "price": null, "seasonal": true, "img": "/clients/pene_bakes/images/black-cake-slice.jpg", "tag": "Perfect for a couple", "serves": null, "desc": "Rich, dark rum-soaked fruit cake made the traditional Guyanese way. Contains alcohol (rum)." },
+    { "id": "xmas-black-cake-10", "name": "Christmas Black Cake — 10\"", "cat": "Christmas", "price": null, "seasonal": true, "img": "/clients/pene_bakes/images/black-cake-slice.jpg", "tag": "Perfect for the family", "serves": null, "desc": "Our family-size black cake — deep, fruity and soaked in rum for the festive table. Contains alcohol (rum)." },
+    { "id": "xmas-black-cake-12", "name": "Christmas Black Cake — 12\"", "cat": "Christmas", "price": null, "seasonal": true, "img": "/clients/pene_bakes/images/black-cake-slice.jpg", "tag": "Perfect for a large gathering", "serves": null, "desc": "The showpiece for big celebrations — enough black cake to go around the whole gathering. Contains alcohol (rum)." },
+    { "id": "pine-tarts",   "name": "Pine Tarts",            "cat": "Pastries", "price": null, "img": "/clients/pene_bakes/images/pine-tarts.jpg",   "tag": "Bestseller",   "desc": "Golden pastry pockets filled with sweet, spiced pineapple jam. A true Guyanese classic." },
+    { "id": "cheese-rolls", "name": "Cheese Rolls",          "cat": "Pastries", "price": null, "img": "/clients/pene_bakes/images/cheese-rolls.jpg", "tag": "Fresh & flaky", "desc": "Buttery, flaky puff pastry wrapped around sharp cheddar. Best warm." },
+    { "id": "salara",       "name": "Salara (Coconut Roll)", "cat": "Breads",   "price": null, "img": "/clients/pene_bakes/images/salara.jpg",       "tag": "",             "desc": "Soft swirled bread filled with bright red sweetened coconut." },
+    { "id": "tennis-rolls", "name": "Tennis Rolls",          "cat": "Breads",   "price": null, "img": "/clients/pene_bakes/images/tennis-rolls.jpg", "tag": "",             "desc": "Soft, lightly sweet glazed bread rolls — a breakfast favourite." },
+    { "id": "cassava-pone", "name": "Cassava Pone",          "cat": "Cakes",    "price": null, "img": "/clients/pene_bakes/images/cassava-pone.jpg", "tag": "",             "desc": "Dense, chewy spiced cassava and coconut bake, cut into squares." }
+  ]
+}
