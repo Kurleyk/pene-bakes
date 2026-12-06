@@ -200,10 +200,21 @@
       "id": "pine-tarts",
       "name": "Pine Tarts",
       "cat": "Pastries",
-      "price": null,
       "img": "/clients/pene_bakes/images/pine-tarts.jpg",
       "tag": "",
-      "desc": "Golden pastry pockets filled with sweet, spiced pineapple jam. A true Guyanese classic."
+      "desc": "Golden pastry pockets filled with sweet, spiced pineapple jam. A true Guyanese classic.",
+      "options": [
+        {
+          "id": "pine-tarts-small",
+          "label": "Small pan",
+          "price": 5500
+        },
+        {
+          "id": "pine-tarts-large",
+          "label": "Large pan",
+          "price": 11000
+        }
+      ]
     },
     {
       "id": "bake-saltfish",
@@ -212,7 +223,11 @@
       "price": null,
       "img": "/clients/pene_bakes/images/bake-saltfish.jpg",
       "tag": "Guyanese breakfast",
-      "desc": "Golden fried bakes served with saltfish sautéed with onion, tomato and peppers. Contains fish and wheat."
+      "desc": "Golden fried bakes served with saltfish sautéed with onion, tomato and peppers. Contains fish and wheat.",
+      "orderable": false,
+      "priceNote": "Price on request",
+      "askLabel": "Ask for a quote",
+      "askText": "Hi, I'd like a price for Bake & Saltfish. Number of people / portions: "
     },
     {
       "id": "cassava-pone",

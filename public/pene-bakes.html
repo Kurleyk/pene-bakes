@@ -569,12 +569,12 @@
               return '<option value="'+esc(o.id)+'">'+esc(o.label)+(o.serves?' · serves '+esc(o.serves):'')+' — '+money(o.price)+'</option>'; }).join("")+'</select>'+
             (p.cat==="Cakes" && SERV ? '<p class="serves">'+esc(SERV)+'</p>' : '')+
             '<div class="row"><span class="price">'+fromPrice(p)+'</span><button class="btn btn-gold add" data-add-opt="1">Add to cart</button></div></div>'
-          : '<div class="row"><span class="price">'+(p.orderable===false?'<small>Limited availability</small>':money(p.price)+(p.price==null?' <small>TBC</small>':''))+'</span>'+
-            (p.orderable===false ? '<button class="btn btn-ghost-dark ask" data-ask="'+esc(p.name)+'">Ask about it</button>' : '<button class="btn btn-gold add" data-add="'+esc(p.id)+'">Add to cart</button>')+'</div></div>');
+          : '<div class="row"><span class="price">'+(p.orderable===false?'<small>'+esc(p.priceNote||'Limited availability')+'</small>':money(p.price)+(p.price==null?' <small>TBC</small>':''))+'</span>'+
+            (p.orderable===false ? '<button class="btn btn-ghost-dark ask" data-ask="'+esc(p.name)+'" data-ask-text="'+esc(p.askText||'')+'">'+esc(p.askLabel||'Ask about it')+'</button>' : '<button class="btn btn-gold add" data-add="'+esc(p.id)+'">Add to cart</button>')+'</div></div>');
       g.appendChild(card);
     });
     g.querySelectorAll("[data-ask]").forEach(function(btn){
-      btn.onclick = function(){ var m=$("#cmsg"); m.value = "Hi, I'd like to know when "+btn.getAttribute("data-ask")+" will next be available."; $("#contact").scrollIntoView({behavior:"smooth"}); $("#cname").focus({preventScroll:true}); };
+      btn.onclick = function(){ var m=$("#cmsg"); m.value = btn.getAttribute("data-ask-text") || ("Hi, I'd like to know when "+btn.getAttribute("data-ask")+" will next be available."); $("#contact").scrollIntoView({behavior:"smooth"}); $("#cname").focus({preventScroll:true}); };
     });
     g.querySelectorAll("[data-add-opt]").forEach(function(btn){
       btn.onclick = function(){ addToCart(btn.closest(".body").querySelector("select.opt").value); };
