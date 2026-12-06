@@ -114,11 +114,11 @@
     },
     {
       "id": "plain-cake",
-      "name": "Plain Cake",
+      "name": "All-Occasion Sponge Cake",
       "cat": "Cakes",
       "img": null,
-      "tag": "",
-      "desc": "Classic Guyanese plain cake — buttery, moist and dense. Perfect with a cup of tea or for any celebration.",
+      "tag": "Available all year",
+      "desc": "Our light, buttery sponge — baked year-round for birthdays, anniversaries, Sunday tea or just because. Enjoy it simply as it is, or ask us to dress it up for your occasion.",
       "options": [
         {
           "id": "plain-6",
@@ -177,33 +177,24 @@
       ]
     },
     {
-      "id": "cheese-straws",
-      "name": "Cheese Straws",
+      "id": "cheese-rolls",
+      "name": "Cheese Rolls",
       "cat": "Pastries",
-      "img": null,
+      "img": "/clients/pene_bakes/images/cheese-rolls.jpg",
       "tag": "Party favourite",
-      "desc": "Crisp, cheesy pastry straws — perfect for parties and sharing.",
+      "desc": "Buttery, flaky pastry rolled around sharp cheddar — perfect for parties and sharing.",
       "options": [
         {
-          "id": "cheese-straws-small",
+          "id": "cheese-rolls-small",
           "label": "Small pan",
           "price": 5500
         },
         {
-          "id": "cheese-straws-large",
+          "id": "cheese-rolls-large",
           "label": "Large pan",
           "price": 11000
         }
       ]
-    },
-    {
-      "id": "cheese-rolls",
-      "name": "Cheese Rolls",
-      "cat": "Pastries",
-      "price": null,
-      "img": "/clients/pene_bakes/images/cheese-rolls.jpg",
-      "tag": "Fresh & flaky",
-      "desc": "Buttery, flaky pastry wrapped around sharp cheddar. Best warm."
     },
     {
       "id": "pine-tarts",

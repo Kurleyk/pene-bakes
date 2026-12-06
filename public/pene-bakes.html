@@ -338,7 +338,7 @@
           <div><b>9&quot; heart &middot; $95</b><span>A gift to share &middot; serves ~28</span></div>
           <div><b>10&quot; &middot; from $100</b><span>For a large gathering &middot; serves ~38</span></div>
         </div>
-        <p style="font-size:14px">8&quot; and 10&quot; available with or without icing. Plain cake also available from $40.</p>
+        <p style="font-size:14px">8&quot; and 10&quot; available with or without icing. All-Occasion Sponge Cake also available year-round from $40.</p>
         <p style="font-size:14px">Collection dates: <b>TBC</b> &middot; Last order date: <b>TBC</b> &middot; Contains alcohol (rum).</p>
         <a href="#menu" class="btn btn-gold" id="xmasCta">Pre-order now</a>
       </div>
@@ -417,7 +417,7 @@
         <div>
           <div class="info-item">
             <span class="ic" aria-hidden="true">&#128205;</span>
-            <div><b>Pickup Location</b><span>193-19 Linden Blvd, St. Albans, NY 11412</span></div>
+            <div><b>Pickup</b><span>Pickup location arranged when you order &mdash; we&apos;ll confirm the details by email.</span></div>
           </div>
           <div class="info-item">
             <span class="ic" aria-hidden="true">&#9742;</span>
@@ -452,11 +452,12 @@
     <div class="wrap">
       <span class="eyebrow">Privacy notice</span>
       <h2>How we use your details</h2>
-      <p>When you place an order or send us a message, we collect your name, email address, and (if you choose) your phone number, collection preference and notes. We use them only to prepare, confirm and collect your order or to answer your message.</p>
+      <p>When you place an order or send us a message, we collect your name, email address and, if you choose to give them, your phone number, delivery address, preferred date and notes. We use them only to prepare, confirm and collect your order or to answer your message.</p>
       <ul>
+        <li>If you choose delivery, we also collect your delivery address and ZIP code, used only to work out the delivery charge and bring you your order.</li>
         <li>We don&apos;t sell or share your details for marketing, and we don&apos;t send newsletters unless you ask.</li>
-        <li>Card payments are handled securely by Stripe — we never see or store your card number.</li>
-        <li>Your order details are stored securely with our hosting and email providers, who process them only on our behalf.</li>
+        <li>Payment is by bank transfer using our QR code, or on collection or delivery. Transfers are handled by your own bank &mdash; we never see or store your card or online-banking login details. We only see the payment and the order reference you include.</li>
+        <li>Your order details are stored securely with our website hosting and email providers, who process them only on our behalf.</li>
         <li>We keep order records for as long as needed for our business and tax records, then delete them.</li>
         <li>To see, correct or delete your details, contact us using the form above or call us.</li>
       </ul>
@@ -669,8 +670,8 @@
       '<label for="oNotes">Notes (optional)</label><textarea id="oNotes" rows="2" maxlength="1000" placeholder="Allergies, message on the cake, etc."></textarea>'+
       '<input class="hp" id="oWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" />'+
       '<fieldset class="pays"><legend>How would you like to pay?</legend>'+
-        opt("card","Pay now by card","Card, Apple Pay or Google Pay"+(PAY.card&&!priced?" — available once prices are confirmed":(PAY.card?"":" — coming soon")),cardOk)+
-        opt("qr","Pay by QR code"+(PAY.qrLabel?" ("+esc(PAY.qrLabel)+")":""),qrOk?"Scan and pay from your phone":"Coming soon",qrOk)+
+        (PAY.card ? opt("card","Pay now by card","Card, Apple Pay or Google Pay",cardOk) : '')+
+        (qrOk ? opt("qr","Bank transfer (QR code)","Scan the QR code after ordering and pay from your banking app",true) : '')+
         opt("collection","Pay on collection / delivery","Cash or card when you receive your order",true)+
       '</fieldset>'+
       '<p class="note" style="text-align:left">By ordering you agree to us using your details to prepare and confirm your order — see our <a href="#privacy" class="plink">privacy notice</a>.</p>'+
@@ -699,7 +700,7 @@
     if (fulfil==="delivery") rows += '<div class="totals"><span>Delivery</span><span>'+(z?money(f):"—")+'</span></div>';
     $("#totBox").innerHTML = rows + '<div class="totals grand"><span>Total</span><span>'+money(orderTotal())+'</span></div>';
     var card = document.querySelector('input[name="pay"][value="card"]');
-    if (card) { var ok = PAY.card && orderTotal()!=null; card.disabled = !ok; card.closest(".pay-opt").classList.toggle("off", !ok); if(!ok && card.checked){ card.checked=false; var c=document.querySelector('input[name="pay"][value="collection"]'); if(c) c.checked=true; } }
+    if (card && PAY.card) { var ok = PAY.card && orderTotal()!=null; card.disabled = !ok; card.closest(".pay-opt").classList.toggle("off", !ok); if(!ok && card.checked){ card.checked=false; var c=document.querySelector('input[name="pay"][value="collection"]'); if(c) c.checked=true; } }
   }
 
   function placeOrder(){

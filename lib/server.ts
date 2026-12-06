@@ -114,7 +114,7 @@ const shell = (body: string) =>
 
 const PAY_LABEL: Record<string, string> = {
   card: "Card (paid online)",
-  qr: "QR / app transfer — awaiting payment",
+  qr: "Bank transfer (QR code) — awaiting payment",
   collection: "Pay on collection",
 }
 
@@ -137,7 +137,7 @@ export function ownerOrderEmail(o: any) {
      <p>${fulfilLine(o)}<b>Payment:</b> ${PAY_LABEL[o.payment_method]}<br>
      ${o.collection_date ? `<b>Collection:</b> ${esc(o.collection_date)}<br>` : ""}
      ${o.notes ? `<b>Notes:</b> ${esc(o.notes)}` : ""}</p>
-     ${o.payment_method === "qr" ? `<p style="background:#f6e2b3;padding:10px">Check your payment app for a transfer referencing <b>${esc(o.ref)}</b> before baking.</p>` : ""}
+     ${o.payment_method === "qr" ? `<p style="background:#f6e2b3;padding:10px">Check your bank account for a transfer referencing <b>${esc(o.ref)}</b> before baking.</p>` : ""}
      <p>Reply to this email to contact the customer directly.</p>`,
   )
 }
