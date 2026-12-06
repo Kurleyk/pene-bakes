@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     await sendEmail({ to: env.notifyTo, replyTo: o.email, subject: `New PAID order ${ref} — ${o.name}`, html: ownerOrderEmail(o) })
     await rpc("pb_mark_notified", { p_kind: "order", p_key: ref }).catch(() => {})
     if (env.customerEmails) {
-      await sendEmail({ to: o.email, subject: `Your Pene Bakes order ${ref}`, html: customerOrderEmail(o) }).catch((e) =>
+      await sendEmail({ to: o.email, replyTo: env.notifyTo, subject: `Your Pene Bakes order ${ref}`, html: customerOrderEmail(o) }).catch((e) =>
         alertOps("customer confirmation email failed", `${e?.message}\nOrder ${ref}`),
       )
     }

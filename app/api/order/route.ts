@@ -140,7 +140,7 @@ export async function POST(req: NextRequest) {
     await alertOps("order saved but bakery email failed", `${e?.message}\nOrder ${ref}`)
   }
   if (env.customerEmails) {
-    await sendEmail({ to: email, subject: `Your Pene Bakes order ${ref}`, html: customerOrderEmail(o) }).catch((e) =>
+    await sendEmail({ to: email, replyTo: env.notifyTo, subject: `Your Pene Bakes order ${ref}`, html: customerOrderEmail(o) }).catch((e) =>
       alertOps("customer confirmation email failed", `${e?.message}\nOrder ${ref}`),
     )
   }
