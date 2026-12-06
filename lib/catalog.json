@@ -2,16 +2,17 @@
   "_note": "Single source of truth for products, prices and delivery fees. All money in USD cents; null = to be confirmed (TBC). Products with 'options' are ordered per option (size/flavour); the option id is what goes in the cart. Card payment is only offered when every item AND the delivery fee are priced.",
   "currency": "USD",
   "christmas": {
-    "collectionDates": [],
-    "orderDeadline": null,
-    "note": "Christmas collection dates to be confirmed — we'll confirm your date by email."
+    "lastPickup": "2026-12-23",
+    "orderDeadline": "2026-12-21",
+    "noticeHours": 48,
+    "note": "Last Christmas pickup is Wednesday 23 December — please order by Monday 21 December."
   },
   "delivery": {
     "_costing": "Suggested fee per zone = (typical round-trip miles x $0.725 IRS 2026 rate) + (driver minutes / 60 x hourly rate) + bridge/tunnel tolls + $9 Manhattan congestion toll (peak, south of 60th St) + packaging, divided by expected orders per delivery run, rounded up. Set fee to null to show TBC.",
     "enabled": true,
     "minOrderCents": null,
     "days": "TBC",
-    "note": "Delivery fees cover driver time, fuel, tolls and careful handling. Delivery days confirmed by email.",
+    "note": "Delivery charge depends on distance and timing and is confirmed with your order. Longer distances or specific delivery times may cost more.",
     "zones": [
       {
         "id": "queens",
@@ -110,7 +111,8 @@
           "serves": "about 38",
           "price": 13500
         }
-      ]
+      ],
+      "allergens": "Wheat (gluten), eggs, milk. May contain tree nuts. Contains alcohol (rum)."
     },
     {
       "id": "plain-cake",
@@ -144,7 +146,8 @@
           "serves": "about 38",
           "price": 7500
         }
-      ]
+      ],
+      "allergens": "Wheat (gluten), eggs, milk."
     },
     {
       "id": "patties",
@@ -174,7 +177,8 @@
           "label": "Veggie — dozen",
           "price": 2300
         }
-      ]
+      ],
+      "allergens": "Wheat (gluten), milk. May contain eggs and soy."
     },
     {
       "id": "cheese-rolls",
@@ -194,7 +198,8 @@
           "label": "Large pan",
           "price": 11000
         }
-      ]
+      ],
+      "allergens": "Wheat (gluten), milk. May contain eggs."
     },
     {
       "id": "pine-tarts",
@@ -214,7 +219,8 @@
           "label": "Large pan",
           "price": 11000
         }
-      ]
+      ],
+      "allergens": "Wheat (gluten), milk. May contain eggs."
     },
     {
       "id": "bake-saltfish",
@@ -227,7 +233,8 @@
       "orderable": false,
       "priceNote": "Price on request",
       "askLabel": "Ask for a quote",
-      "askText": "Hi, I'd like a price for Bake & Saltfish. Number of people / portions: "
+      "askText": "Hi, I'd like a price for Bake & Saltfish. Number of people / portions: ",
+      "allergens": "Wheat (gluten), fish. May contain milk."
     },
     {
       "id": "cassava-pone",
@@ -237,7 +244,8 @@
       "orderable": false,
       "img": "/clients/pene_bakes/images/cassava-pone.jpg",
       "tag": "Limited availability",
-      "desc": "Dense, chewy spiced cassava and coconut bake. Ask us about the next batch."
+      "desc": "Dense, chewy spiced cassava and coconut bake. Ask us about the next batch.",
+      "allergens": "Milk, eggs. Contains coconut."
     },
     {
       "id": "salara",
@@ -247,7 +255,9 @@
       "orderable": false,
       "img": "/clients/pene_bakes/images/salara.jpg",
       "tag": "Limited availability",
-      "desc": "Soft swirled bread filled with bright red sweetened coconut. Baked in small batches — ask us about the next one."
+      "desc": "Soft swirled bread filled with bright red sweetened coconut. Baked in small batches — ask us about the next one.",
+      "allergens": "Wheat (gluten), milk, eggs. Contains coconut."
     }
-  ]
+  ],
+  "allergenNote": "Made in a home kitchen that also handles milk, eggs, wheat, fish, tree nuts, peanuts, soy and sesame. We can't guarantee any product is allergen-free — please tell us about any allergies before ordering."
 }

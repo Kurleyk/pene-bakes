@@ -120,9 +120,10 @@ const PAY_LABEL: Record<string, string> = {
 
 export function orderTable(lines: Line[], subtotal: number | null, o?: any) {
   const rows = lines.map((l) => `<tr><td style="padding:4px 0">${l.qty} × ${esc(l.name)}</td><td style="text-align:right">${money(l.line_cents)}</td></tr>`).join("")
-  const del = o?.fulfilment === "delivery" ? `<tr><td style="padding:4px 0">Delivery (${esc(o.delivery_zone_label || "")})</td><td style="text-align:right">${money(o.delivery_fee)}</td></tr>` : ""
+  const del = o?.fulfilment === "delivery" ? `<tr><td style="padding:4px 0">Delivery (${esc(o.delivery_zone_label || "")})</td><td style="text-align:right">${o.delivery_fee == null ? "Quoted with order" : money(o.delivery_fee)}</td></tr>` : ""
   const total = o ? o.total : subtotal
-  return `<table style="width:100%;border-collapse:collapse">${rows}${del}<tr><td style="padding-top:8px;border-top:1px solid #eaddc7"><b>Total</b></td><td style="text-align:right;padding-top:8px;border-top:1px solid #eaddc7"><b>${money(total)}</b></td></tr></table>`
+  const totalText = total != null ? money(total) : o?.fulfilment === "delivery" && subtotal != null ? `${money(subtotal)} + delivery` : money(null)
+  return `<table style="width:100%;border-collapse:collapse">${rows}${del}<tr><td style="padding-top:8px;border-top:1px solid #eaddc7"><b>Total</b></td><td style="text-align:right;padding-top:8px;border-top:1px solid #eaddc7"><b>${totalText}</b></td></tr></table>`
 }
 const fulfilLine = (o: any) =>
   o.fulfilment === "delivery"
@@ -135,7 +136,8 @@ export function ownerOrderEmail(o: any) {
      <p><b>${esc(o.name)}</b><br>${esc(o.email)}${o.phone ? "<br>" + esc(o.phone) : ""}</p>
      ${orderTable(o.lines, o.subtotal, o)}
      <p>${fulfilLine(o)}<b>Payment:</b> ${PAY_LABEL[o.payment_method]}<br>
-     ${o.collection_date ? `<b>Collection:</b> ${esc(o.collection_date)}<br>` : ""}
+     ${o.collection_date ? `<b>Requested date:</b> ${esc(o.collection_date)}<br>` : ""}
+     ${o.fulfilment === "delivery" && o.delivery_fee == null ? `<b>Delivery charge:</b> to be quoted — reply to the customer with the charge before confirming.<br>` : ""}
      ${o.notes ? `<b>Notes:</b> ${esc(o.notes)}` : ""}</p>
      ${o.payment_method === "qr" ? `<p style="background:#f6e2b3;padding:10px">Check your bank account for a transfer referencing <b>${esc(o.ref)}</b> before baking.</p>` : ""}
      <p>Reply to this email to contact the customer directly.</p>`,
@@ -155,7 +157,7 @@ export function customerOrderEmail(o: any) {
      ${orderTable(o.lines, o.subtotal, o)}
      <p>${fulfilLine(o)}</p>
      <p>${pay}</p>
-     <p>${o.total == null ? "Some prices are still being confirmed — we'll send your final total before baking. " : ""}We'll confirm your ${o.fulfilment === "delivery" ? "delivery" : "collection"} date and time by email.</p>
+     <p>${o.total == null ? "We'll confirm your delivery charge and final total by email before your order is prepared. " : ""}We'll confirm your ${o.fulfilment === "delivery" ? "delivery" : "collection"} date and time by email.</p>
      <p>Any questions? Just reply to this email.</p>`,
   )
 }

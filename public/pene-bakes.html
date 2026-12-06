@@ -249,6 +249,8 @@
   .sizes span{font-size:13px;color:#fde8e4}
   .card.seasonal{outline:2px solid #c0392b}
   select.opt{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;margin:4px 0 10px;background:#fff}
+  .allergens{font-size:12.5px;color:var(--muted);margin:-4px 0 8px}
+  .allergen-note{max-width:760px;margin:-8px auto 22px;text-align:center;font-size:13.5px;color:var(--muted)}
   .serves{font-size:13px;color:var(--muted);margin:-4px 0 8px}
   .price small{font-size:12px;color:var(--muted);font-family:"Nunito Sans",sans-serif}
   form.checkout label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
@@ -339,7 +341,7 @@
           <div><b>10&quot; &middot; from $100</b><span>For a large gathering &middot; serves ~38</span></div>
         </div>
         <p style="font-size:14px">8&quot; and 10&quot; available with or without icing. All-Occasion Sponge Cake also available year-round from $40.</p>
-        <p style="font-size:14px">Collection dates: <b>TBC</b> &middot; Last order date: <b>TBC</b> &middot; Contains alcohol (rum).</p>
+        <p style="font-size:14px">Last Christmas pickup: <b>Wed 23 Dec</b> &middot; Order by <b>Mon 21 Dec</b> (48 hours&apos; notice) &middot; Contains alcohol (rum).</p>
         <a href="#menu" class="btn btn-gold" id="xmasCta">Pre-order now</a>
       </div>
     </div>
@@ -353,6 +355,7 @@
         <h2>Freshly baked, ready to order</h2>
         <p>Choose your favourites below and add them to your cart. We bake to order for maximum freshness.</p>
       </div>
+      <p class="allergen-note" id="allergenNote"></p>
       <div class="filters" id="filters" role="tablist"></div>
       <div class="grid" id="menuGrid"></div>
     </div>
@@ -429,7 +432,7 @@
           </div>
           <div class="info-item">
             <span class="ic" aria-hidden="true">&#128337;</span>
-            <div><b>Bake &amp; Collection Days</b><span>TBC &mdash; confirmed with every order</span></div>
+            <div><b>Pickup &amp; Delivery</b><span>Choose your date when you order &mdash; at least 48 hours&apos; notice. Delivery charges depend on distance and timing and are confirmed with your order.</span></div>
           </div>
         </div>
         <form class="contact" id="contactForm">
@@ -530,7 +533,7 @@
   /* Load the live catalog (prices are set on the server) */
   function load(){
     fetch(BASE + "/api/catalog", {cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
-      PRODUCTS = d.products || []; PAY = d.payments || PAY; XMAS = d.christmas || {}; DEL = d.delivery || DEL; SERV = d.servingsNote || ""; buildItems();
+      PRODUCTS = d.products || []; PAY = d.payments || PAY; XMAS = d.christmas || {}; DEL = d.delivery || DEL; SERV = d.servingsNote || ""; buildItems(); if (d.allergenNote) $("#allergenNote").textContent = "\u26A0\uFE0F " + d.allergenNote;
       try { cart = JSON.parse(sessionStorage.getItem("pb_cart")||"{}") || {}; } catch(e){ cart = {}; }
       for (var k in cart) { if(!find(k)) delete cart[k]; }
       var seen = {}; CATS = ["All"];
@@ -563,7 +566,7 @@
       card.innerHTML =
         '<div class="thumb">'+(p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy" />':'<div class="ph">Photo coming soon</div>')+
         (p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+'</div>'+
-        '<div class="body"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+
+        '<div class="body"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+(p.allergens?'<p class="allergens"><b>Allergens:</b> '+esc(p.allergens)+'</p>':'')+
         (p.options
           ? '<select class="opt" aria-label="Choose size or type for '+esc(p.name)+'">'+p.options.map(function(o){
               return '<option value="'+esc(o.id)+'">'+esc(o.label)+(o.serves?' · serves '+esc(o.serves):'')+' — '+money(o.price)+'</option>'; }).join("")+'</select>'+
@@ -644,11 +647,10 @@
     var priced = allPriced();
     var cardOk = PAY.card && priced, qrOk = PAY.qr;
     var dates = (XMAS.collectionDates||[]);
-    var dateField = hasSeasonal()
-      ? (dates.length
-          ? '<label for="oDate">Christmas collection date</label><select id="oDate" required><option value="">Choose a date</option>'+dates.map(function(d){return '<option>'+esc(d)+'</option>'}).join("")+'</select>'
-          : '<p class="note" style="text-align:left">&#127876; Christmas collection dates: <b>TBC</b> — we&#39;ll confirm your date by email.</p>')
-      : '<label for="oDate">Preferred collection day (optional)</label><input id="oDate" maxlength="60" placeholder="e.g. Friday afternoon" />';
+    var minD = new Date(Date.now() + (XMAS.noticeHours||48)*3600*1000), pad=function(n){return (n<10?"0":"")+n};
+    var minStr = minD.getFullYear()+"-"+pad(minD.getMonth()+1)+"-"+pad(minD.getDate());
+    var dateField = '<label for="oDate">Preferred pickup / delivery date</label><input id="oDate" type="date" required min="'+minStr+'" />'+
+      '<p class="note" style="text-align:left;margin-top:-8px">We need at least 48 hours&#39; notice.'+(XMAS.note?' &#127876; '+esc(XMAS.note):'')+'</p>';
     var opt = function(v,label,sub,on){
       return '<label class="pay-opt'+(on?'':' off')+'"><input type="radio" name="pay" value="'+v+'"'+(on?'':' disabled')+' />'+
         '<span><b>'+label+'</b><small>'+sub+'</small></span></label>';
@@ -694,11 +696,12 @@
     var f = deliveryFee(), z = currentZone(), msg = $("#zoneMsg");
     if (msg) {
       var zip = ($("#oZip")||{}).value || "";
-      msg.textContent = fulfil!=="delivery" ? "" : (zip.length<5 ? "Enter your ZIP code to see the delivery charge." : (z ? "Delivery area: "+z.label+" — charge "+(z.fee==null?"TBC (we'll confirm by email)":money(z.fee)) : "Sorry, we don't deliver to this ZIP code yet — please choose Collect."));
+      msg.textContent = fulfil!=="delivery" ? "" : (zip.length<5 ? "Enter your ZIP code to see the delivery charge." : (z ? "Delivery area: "+z.label+" — "+(z.fee==null?"delivery charge confirmed with your order (distance and timing may affect the price)":"delivery charge "+money(z.fee)) : "Sorry, we don't deliver to this ZIP code yet — please choose Collect."));
     }
     var rows = '<div class="totals"><span>Items</span><span>'+money(subtotal())+'</span></div>';
-    if (fulfil==="delivery") rows += '<div class="totals"><span>Delivery</span><span>'+(z?money(f):"—")+'</span></div>';
-    $("#totBox").innerHTML = rows + '<div class="totals grand"><span>Total</span><span>'+money(orderTotal())+'</span></div>';
+    if (fulfil==="delivery") rows += '<div class="totals"><span>Delivery</span><span>'+(z&&f!=null?money(f):"Quoted with order")+'</span></div>';
+    var t = orderTotal(), shown = t!=null ? money(t) : (subtotal()!=null && fulfil==="delivery" ? money(subtotal())+" + delivery" : money(null));
+    $("#totBox").innerHTML = rows + '<div class="totals grand"><span>Total</span><span>'+shown+'</span></div>';
     var card = document.querySelector('input[name="pay"][value="card"]');
     if (card && PAY.card) { var ok = PAY.card && orderTotal()!=null; card.disabled = !ok; card.closest(".pay-opt").classList.toggle("off", !ok); if(!ok && card.checked){ card.checked=false; var c=document.querySelector('input[name="pay"][value="collection"]'); if(c) c.checked=true; } }
   }
@@ -710,7 +713,7 @@
     var pay = (document.querySelector('input[name="pay"]:checked')||{}).value;
     if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Please enter your name and a valid email."; return; }
     var dateEl = $("#oDate");
-    if (dateEl && dateEl.tagName === "SELECT" && !dateEl.value) { err.textContent = "Please choose a collection date."; return; }
+    if (!dateEl.value || dateEl.value < dateEl.min) { err.textContent = "Please choose a date at least 48 hours from now."; return; }
     if (!pay) { err.textContent = "Please choose how you'd like to pay."; return; }
     if (fulfil==="delivery") {
       if ($("#oAddr").value.trim().length < 6) { err.textContent = "Please enter your delivery address."; return; }
@@ -733,8 +736,9 @@
 
   /* Step 3: confirmation */
   function showConfirmation(ref, pay){
-    var delRow = fulfil==="delivery" ? '<div class="r-row"><span>Delivery</span><span>'+money(deliveryFee())+'</span></div>' : '';
-    var tot = money(orderTotal());
+    var df = deliveryFee();
+    var delRow = fulfil==="delivery" ? '<div class="r-row"><span>Delivery</span><span>'+(df!=null?money(df):"Quoted with order")+'</span></div>' : '';
+    var tot = orderTotal()!=null ? money(orderTotal()) : (subtotal()!=null && fulfil==="delivery" ? money(subtotal())+" + delivery" : money(null));
     var rows = Object.keys(cart).map(function(id){
       var p=find(id),q=cart[id];
       return '<div class="r-row"><span>'+q+' &times; '+esc(p.name)+'</span><span>'+money(p.price==null?null:p.price*q)+'</span></div>';

@@ -75,11 +75,16 @@ export async function POST(req: NextRequest) {
   if (method === "card" && (!config.cardEnabled() || !fullyPriced)) return bad("Card payment isn't available for this order yet — please choose another option.")
   if (method === "qr" && !config.qrEnabled()) return bad("QR payment isn't available yet — please choose another option.")
 
+  // Requested date: YYYY-MM-DD, at least 48 hours' notice (New York time)
+  const requested = clean(body?.collection_date, 10)
+  const earliest = new Date(Date.now() + 48 * 3600 * 1000).toLocaleDateString("en-CA", { timeZone: "America/New_York" })
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(requested) || requested < earliest) return bad("Please choose a date at least 48 hours from now.")
+
   const order = {
     name, email,
     phone: clean(body?.phone, 40),
     notes: clean(body?.notes, 1000),
-    collection_date: clean(body?.collection_date, 60) || (hasSeasonal(priced.lines) ? "Christmas — date TBC" : ""),
+    collection_date: requested,
     lines: priced.lines,
     subtotal: priced.subtotal,
     payment_method: method,
