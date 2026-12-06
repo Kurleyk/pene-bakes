@@ -23,6 +23,8 @@ export async function POST(req: NextRequest) {
     const o = {
       ref, name: row.customer_name, email: row.email, phone: row.phone, notes: row.notes,
       collection_date: row.collection_date, lines: row.items, subtotal: row.subtotal_cents, payment_method: "card",
+      fulfilment: row.fulfilment, delivery_address: row.delivery_address, delivery_zip: row.delivery_zip,
+      delivery_zone_label: row.delivery_zone, delivery_fee: row.delivery_fee_cents, total: row.total_cents,
     }
     await sendEmail({ to: env.notifyTo, replyTo: o.email, subject: `New PAID order ${ref} — ${o.name}`, html: ownerOrderEmail(o) })
     await rpc("pb_mark_notified", { p_kind: "order", p_key: ref }).catch(() => {})

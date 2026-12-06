@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Pene Bakes — Guyanese Black Cake &amp; Caribbean Baking | St. Albans, Queens NY</title>
-<meta name="description" content="Pene Bakes bakes authentic Guyanese &amp; Caribbean treats fresh every week — pine tarts, cheese rolls, black cake, salara and more. Order online for pickup in St. Albans, Queens — now taking Christmas black cake pre-orders." />
+<meta name="description" content="Pene Bakes bakes authentic Guyanese &amp; Caribbean treats fresh every week — pine tarts, cheese rolls, black cake, bake &amp; saltfish and more. Order online for pickup or delivery in NYC — now taking Christmas black cake pre-orders." />
 <link rel="icon" href="/clients/pene_bakes/icon.svg" type="image/svg+xml" />
 <meta property="og:title" content="Pene Bakes — Guyanese &amp; Caribbean Bakery" />
 <meta property="og:description" content="Traditional Guyanese black cake, pine tarts, cheese rolls and more. Christmas black cake pre-orders now open." />
@@ -261,6 +261,8 @@
   .form-err{color:var(--red);font-weight:700;font-size:14px;min-height:1em}
   .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
   .btn-ghost-dark{background:none;border:none;color:var(--muted);margin-top:8px;cursor:pointer;font-weight:700}
+  .ph{height:100%;min-height:190px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,var(--cream),var(--cream) 10px,var(--gold-soft) 10px,var(--gold-soft) 20px);color:var(--muted);font-weight:700}
+  .ph.sm{width:64px;height:64px;min-height:0;border-radius:10px;flex:none}
   .qr{width:220px;max-width:100%;border-radius:12px;border:1px solid var(--line)}
   .privacy{background:#fff;border-top:1px solid var(--line)}
   .privacy .wrap{max-width:820px}
@@ -295,7 +297,7 @@
       <div>
         <span class="eyebrow">Guyanese &amp; Caribbean bakery</span>
         <h1>Baked with love, the way home tastes.</h1>
-        <p class="lead">Pine tarts, cheese rolls, black cake and salara — made fresh every week from family recipes passed down through generations.</p>
+        <p class="lead">Pine tarts, cheese rolls, black cake and bake &amp; saltfish — made fresh from family recipes passed down through generations.</p>
         <div class="hero-cta">
           <a href="#christmas" class="btn btn-gold">Pre-order Black Cake</a>
           <a href="#menu" class="btn btn-ghost">See the Menu</a>
@@ -315,7 +317,7 @@
   <div class="strip">
     <div class="wrap">
       <span>&#127838; Small-batch &amp; handmade</span>
-      <span>&#128205; Pickup in St. Albans, Queens</span>
+      <span>&#128666; Pickup &amp; NYC delivery</span>
       <span>&#127874; Custom celebration cakes</span>
       <span>&#127869; Catering for any occasion</span>
     </div>
@@ -416,7 +418,7 @@
           </div>
           <div class="info-item">
             <span class="ic" aria-hidden="true">&#9742;</span>
-            <div><b>Call</b><span><a href="tel:+17183416660" style="color:inherit">(718) 341-6660</a></span></div>
+            <div><b>Call or WhatsApp</b><span><a href="tel:+16468944237" style="color:inherit">(646) 894-4237</a> &middot; <a href="https://wa.me/16468944237" style="color:inherit" target="_blank" rel="noopener">WhatsApp us</a></span></div>
           </div>
           <div class="info-item">
             <span class="ic" aria-hidden="true">&#9993;</span>
@@ -502,7 +504,8 @@
 <script>
 (function(){
   var BASE = "/clients/pene_bakes";
-  var PRODUCTS = [], CATS = ["All"], PAY = {card:false, qr:false, qrLabel:""}, XMAS = {};
+  var PRODUCTS = [], CATS = ["All"], PAY = {card:false, qr:false, qrLabel:""}, XMAS = {}, DEL = {zones:[]};
+  var fulfil = "collection";
   var cart = {}; // id -> qty
   var activeCat = "All";
   var busy = false;
@@ -515,7 +518,7 @@
   /* Load the live catalog (prices are set on the server) */
   function load(){
     fetch(BASE + "/api/catalog", {cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
-      PRODUCTS = d.products || []; PAY = d.payments || PAY; XMAS = d.christmas || {};
+      PRODUCTS = d.products || []; PAY = d.payments || PAY; XMAS = d.christmas || {}; DEL = d.delivery || DEL;
       try { cart = JSON.parse(sessionStorage.getItem("pb_cart")||"{}") || {}; } catch(e){ cart = {}; }
       for (var k in cart) { if(!find(k)) delete cart[k]; }
       var seen = {}; CATS = ["All"];
@@ -546,13 +549,16 @@
       var card = document.createElement("article");
       card.className = "card" + (p.seasonal ? " seasonal" : "");
       card.innerHTML =
-        '<div class="thumb"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy" />'+
+        '<div class="thumb">'+(p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy" />':'<div class="ph">Photo coming soon</div>')+
         (p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+'</div>'+
         '<div class="body"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+
         (p.seasonal ? '<p class="serves">Serves: '+(p.serves?esc(p.serves):'TBC')+'</p>' : '')+
-        '<div class="row"><span class="price">'+money(p.price)+(p.price==null?' <small>TBC</small>':'')+'</span>'+
-        '<button class="btn btn-gold add" data-add="'+esc(p.id)+'">'+(p.seasonal?'Pre-order':'Add to cart')+'</button></div></div>';
+        '<div class="row"><span class="price">'+(p.orderable===false?'<small>Limited availability</small>':money(p.price)+(p.price==null?' <small>TBC</small>':''))+'</span>'+
+        (p.orderable===false ? '<button class="btn btn-ghost-dark ask" data-ask="'+esc(p.name)+'">Ask about it</button>' : '<button class="btn btn-gold add" data-add="'+esc(p.id)+'">'+(p.seasonal?'Pre-order':'Add to cart')+'</button>')+'</div></div>';
       g.appendChild(card);
+    });
+    g.querySelectorAll("[data-ask]").forEach(function(btn){
+      btn.onclick = function(){ var m=$("#cmsg"); m.value = "Hi, I'd like to know when "+btn.getAttribute("data-ask")+" will next be available."; $("#contact").scrollIntoView({behavior:"smooth"}); $("#cname").focus({preventScroll:true}); };
     });
     g.querySelectorAll("[data-add]").forEach(function(btn){
       btn.onclick = function(){ addToCart(btn.getAttribute("data-add")); };
@@ -571,6 +577,10 @@
   function count(){var t=0;for(var k in cart){t+=cart[k]}return t}
   function allPriced(){for(var k in cart){if(find(k).price==null)return false}return true}
   function hasSeasonal(){for(var k in cart){if(find(k).seasonal)return true}return false}
+  function zoneFor(zip){ if(!/^\d{5}$/.test(zip)) return null; for(var i=0;i<(DEL.zones||[]).length;i++){ var z=DEL.zones[i]; for(var j=0;j<z.zipPrefixes.length;j++){ if(zip.indexOf(z.zipPrefixes[j])===0) return z; } } return null; }
+  function currentZone(){ var el=$("#oZip"); return fulfil==="delivery" && el ? zoneFor(el.value.trim()) : null; }
+  function deliveryFee(){ if(fulfil!=="delivery") return 0; var z=currentZone(); return z ? z.fee : null; }
+  function orderTotal(){ var s=subtotal(), f=deliveryFee(); return (s==null||f==null) ? null : s+f; }
   function subtotal(){ if(!allPriced()) return null; var t=0;for(var k in cart){t+=find(k).price*cart[k]}return t}
 
   function updateCount(){
@@ -590,7 +600,7 @@
     var html = "";
     keys.forEach(function(id){
       var p = find(id), q = cart[id];
-      html += '<div class="cart-item"><img src="'+esc(p.img)+'" alt="" />'+
+      html += '<div class="cart-item">'+(p.img?'<img src="'+esc(p.img)+'" alt="" />':'<div class="ph sm"></div>')+
         '<div><div class="ci-name">'+esc(p.name)+'</div><div class="ci-price">'+money(p.price)+' each</div>'+
         '<div class="qty"><button data-dec="'+esc(id)+'" aria-label="Decrease">&minus;</button><span>'+q+'</span><button data-inc="'+esc(id)+'" aria-label="Increase">+</button></div></div>'+
         '<div class="ci-line">'+money(p.price==null?null:p.price*q)+'<button class="remove" data-rm="'+esc(id)+'">Remove</button></div></div>';
@@ -627,25 +637,49 @@
       '<label for="oName">Full name</label><input id="oName" required maxlength="120" autocomplete="name" />'+
       '<label for="oEmail">Email</label><input id="oEmail" type="email" required maxlength="200" autocomplete="email" />'+
       '<label for="oPhone">Phone (optional)</label><input id="oPhone" type="tel" maxlength="40" autocomplete="tel" />'+
+      (DEL.enabled ? '<fieldset class="pays"><legend>Collection or delivery?</legend>'+
+        '<label class="pay-opt"><input type="radio" name="fulfil" value="collection"'+(fulfil==="collection"?' checked':'')+' /><span><b>Collect</b><small>Free — pick up from us</small></span></label>'+
+        '<label class="pay-opt"><input type="radio" name="fulfil" value="delivery"'+(fulfil==="delivery"?' checked':'')+' /><span><b>Delivery</b><small>Delivery charge by area — '+esc(DEL.note||"")+'</small></span></label>'+
+        '<div id="delFields" style="display:'+(fulfil==="delivery"?'block':'none')+'">'+
+          '<label for="oAddr">Delivery address</label><input id="oAddr" maxlength="300" autocomplete="street-address" placeholder="Street, apartment, city" />'+
+          '<label for="oZip">ZIP code</label><input id="oZip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="e.g. 11412" />'+
+          '<p class="note" id="zoneMsg" style="text-align:left"></p>'+
+        '</div></fieldset>' : '')+
       dateField+
       '<label for="oNotes">Notes (optional)</label><textarea id="oNotes" rows="2" maxlength="1000" placeholder="Allergies, message on the cake, etc."></textarea>'+
       '<input class="hp" id="oWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" />'+
       '<fieldset class="pays"><legend>How would you like to pay?</legend>'+
         opt("card","Pay now by card","Card, Apple Pay or Google Pay"+(PAY.card&&!priced?" — available once prices are confirmed":(PAY.card?"":" — coming soon")),cardOk)+
         opt("qr","Pay by QR code"+(PAY.qrLabel?" ("+esc(PAY.qrLabel)+")":""),qrOk?"Scan and pay from your phone":"Coming soon",qrOk)+
-        opt("collection","Pay on collection","Cash or card when you pick up",true)+
+        opt("collection","Pay on collection / delivery","Cash or card when you receive your order",true)+
       '</fieldset>'+
       '<p class="note" style="text-align:left">By ordering you agree to us using your details to prepare and confirm your order — see our <a href="#privacy" class="plink">privacy notice</a>.</p>'+
       '<p class="form-err" id="orderErr" role="alert"></p>'+
       '</form>';
     var first = document.querySelector('input[name="pay"]:not([disabled])'); if(first) first.checked = true;
     $("#drawerFoot").innerHTML =
-      '<div class="totals grand"><span>Total</span><span>'+money(subtotal())+'</span></div>'+
+      '<div id="totBox"></div>'+
       '<button class="btn btn-gold" id="placeOrder">Place order</button>'+
       '<button class="btn btn-ghost-dark" id="backCart">Back to cart</button>';
     $("#backCart").onclick = renderCart;
     $("#placeOrder").onclick = placeOrder;
+    document.querySelectorAll('input[name="fulfil"]').forEach(function(r){ r.onchange = function(){ fulfil = r.value; $("#delFields").style.display = fulfil==="delivery"?"block":"none"; refreshTotals(); }; });
+    if ($("#oZip")) $("#oZip").oninput = refreshTotals;
+    refreshTotals();
     document.querySelectorAll(".plink").forEach(function(a){ a.onclick = closeCart; });
+  }
+
+  function refreshTotals(){
+    var f = deliveryFee(), z = currentZone(), msg = $("#zoneMsg");
+    if (msg) {
+      var zip = ($("#oZip")||{}).value || "";
+      msg.textContent = fulfil!=="delivery" ? "" : (zip.length<5 ? "Enter your ZIP code to see the delivery charge." : (z ? "Delivery area: "+z.label+" — charge "+(z.fee==null?"TBC (we'll confirm by email)":money(z.fee)) : "Sorry, we don't deliver to this ZIP code yet — please choose Collect."));
+    }
+    var rows = '<div class="totals"><span>Items</span><span>'+money(subtotal())+'</span></div>';
+    if (fulfil==="delivery") rows += '<div class="totals"><span>Delivery</span><span>'+(z?money(f):"—")+'</span></div>';
+    $("#totBox").innerHTML = rows + '<div class="totals grand"><span>Total</span><span>'+money(orderTotal())+'</span></div>';
+    var card = document.querySelector('input[name="pay"][value="card"]');
+    if (card) { var ok = PAY.card && orderTotal()!=null; card.disabled = !ok; card.closest(".pay-opt").classList.toggle("off", !ok); if(!ok && card.checked){ card.checked=false; var c=document.querySelector('input[name="pay"][value="collection"]'); if(c) c.checked=true; } }
   }
 
   function placeOrder(){
@@ -657,10 +691,15 @@
     var dateEl = $("#oDate");
     if (dateEl && dateEl.tagName === "SELECT" && !dateEl.value) { err.textContent = "Please choose a collection date."; return; }
     if (!pay) { err.textContent = "Please choose how you'd like to pay."; return; }
+    if (fulfil==="delivery") {
+      if ($("#oAddr").value.trim().length < 6) { err.textContent = "Please enter your delivery address."; return; }
+      if (!currentZone()) { err.textContent = "Please enter a ZIP code we deliver to, or choose Collect."; return; }
+    }
     busy = true; var btn = $("#placeOrder"); btn.disabled = true; btn.textContent = "Placing order…";
     fetch(BASE + "/api/order", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({
       type:"order", name:name, email:email, phone:$("#oPhone").value, notes:$("#oNotes").value,
       collection_date: dateEl ? dateEl.value : "", website: $("#oWebsite").value, payment_method: pay,
+      fulfilment: fulfil, delivery_address: fulfil==="delivery" ? $("#oAddr").value : "", delivery_zip: fulfil==="delivery" ? $("#oZip").value.trim() : "",
       items: Object.keys(cart).map(function(id){return {id:id, qty:cart[id]}})
     })}).then(function(r){return r.json().then(function(j){return {ok:r.ok, j:j}})}).then(function(res){
       if (!res.ok || !res.j.ok) throw new Error(res.j.error || "Something went wrong.");
@@ -673,18 +712,20 @@
 
   /* Step 3: confirmation */
   function showConfirmation(ref, pay){
+    var delRow = fulfil==="delivery" ? '<div class="r-row"><span>Delivery</span><span>'+money(deliveryFee())+'</span></div>' : '';
+    var tot = money(orderTotal());
     var rows = Object.keys(cart).map(function(id){
       var p=find(id),q=cart[id];
       return '<div class="r-row"><span>'+q+' &times; '+esc(p.name)+'</span><span>'+money(p.price==null?null:p.price*q)+'</span></div>';
     }).join("");
     var payMsg = pay === "card" ? "Payment received — thank you!"
       : pay === "qr" ? 'Scan the QR code below to pay, and use <b>'+esc(ref)+'</b> as the payment note so we can match it to your order.'
-      : "You'll pay when you collect your order.";
+      : (fulfil==="delivery" ? "You'll pay on delivery." : "You'll pay when you collect your order.");
     $("#drawerTitle").textContent = "Order Received";
     $("#drawerBody").innerHTML =
       '<div class="confirm"><div class="check" aria-hidden="true">&#10003;</div>'+
-      '<h3>Thank you for your order!</h3><p>Your order number is <b>'+esc(ref)+'</b>. We&#39;ll confirm your collection time by email.</p>'+
-      (rows ? '<div class="receipt">'+rows+'<div class="r-row tot"><span>Total</span><span>'+money(subtotal())+'</span></div></div>' : '')+
+      '<h3>Thank you for your order!</h3><p>Your order number is <b>'+esc(ref)+'</b>. We&#39;ll confirm your '+(fulfil==="delivery"?"delivery":"collection")+' time by email.</p>'+
+      (rows ? '<div class="receipt">'+rows+delRow+'<div class="r-row tot"><span>Total</span><span>'+tot+'</span></div></div>' : '')+
       '<p>'+payMsg+'</p>'+
       (pay === "qr" ? '<img class="qr" src="'+BASE+'/images/pay-qr.png" alt="Payment QR code" onerror="this.replaceWith(Object.assign(document.createElement(\'p\'),{textContent:\'We will email you the payment QR code.\'}))" />' : '')+
       '</div>';

@@ -1,19 +1,34 @@
 {
-  "_note": "Single source of truth for products and prices. Price in USD cents; null = price to be confirmed (TBC). Card payment is only offered when every item in the cart has a price.",
+  "_note": "Single source of truth for products, prices and delivery fees. All money in USD cents; null = to be confirmed (TBC). Card payment is only offered when every item AND the delivery fee are priced.",
   "currency": "USD",
   "christmas": {
     "collectionDates": [],
     "orderDeadline": null,
     "note": "Christmas collection dates to be confirmed — we'll confirm your date by email."
   },
+  "delivery": {
+    "_costing": "Suggested fee per zone = (typical round-trip miles x $0.725 IRS 2026 rate) + (driver minutes / 60 x hourly rate) + bridge/tunnel tolls + $9 Manhattan congestion toll (peak, south of 60th St) + packaging, divided by expected orders per delivery run, rounded up. Set fee to null to show TBC.",
+    "enabled": true,
+    "minOrderCents": null,
+    "days": "TBC",
+    "note": "Delivery fees cover driver time, fuel, tolls and careful handling. Delivery days confirmed by email.",
+    "zones": [
+      { "id": "queens",    "label": "Queens",                      "zipPrefixes": ["110", "111", "113", "114", "116"], "fee": null },
+      { "id": "brooklyn",  "label": "Brooklyn",                    "zipPrefixes": ["112"],                              "fee": null },
+      { "id": "nassau",    "label": "Nassau County (Long Island)", "zipPrefixes": ["115", "117"],                       "fee": null },
+      { "id": "bronx",     "label": "The Bronx",                   "zipPrefixes": ["104"],                              "fee": null },
+      { "id": "manhattan", "label": "Manhattan",                   "zipPrefixes": ["100", "101", "102"],                "fee": null, "note": "includes Manhattan congestion toll" }
+    ]
+  },
   "products": [
     { "id": "xmas-black-cake-6",  "name": "Christmas Black Cake — 6\"",  "cat": "Christmas", "price": null, "seasonal": true, "img": "/clients/pene_bakes/images/black-cake-slice.jpg", "tag": "Perfect for a couple", "serves": null, "desc": "Rich, dark rum-soaked fruit cake made the traditional Guyanese way. Contains alcohol (rum)." },
     { "id": "xmas-black-cake-10", "name": "Christmas Black Cake — 10\"", "cat": "Christmas", "price": null, "seasonal": true, "img": "/clients/pene_bakes/images/black-cake-slice.jpg", "tag": "Perfect for the family", "serves": null, "desc": "Our family-size black cake — deep, fruity and soaked in rum for the festive table. Contains alcohol (rum)." },
     { "id": "xmas-black-cake-12", "name": "Christmas Black Cake — 12\"", "cat": "Christmas", "price": null, "seasonal": true, "img": "/clients/pene_bakes/images/black-cake-slice.jpg", "tag": "Perfect for a large gathering", "serves": null, "desc": "The showpiece for big celebrations — enough black cake to go around the whole gathering. Contains alcohol (rum)." },
-    { "id": "pine-tarts",   "name": "Pine Tarts",            "cat": "Pastries", "price": null, "img": "/clients/pene_bakes/images/pine-tarts.jpg",   "tag": "Bestseller",   "desc": "Golden pastry pockets filled with sweet, spiced pineapple jam. A true Guyanese classic." },
-    { "id": "cheese-rolls", "name": "Cheese Rolls",          "cat": "Pastries", "price": null, "img": "/clients/pene_bakes/images/cheese-rolls.jpg", "tag": "Fresh & flaky", "desc": "Buttery, flaky puff pastry wrapped around sharp cheddar. Best warm." },
-    { "id": "salara",       "name": "Salara (Coconut Roll)", "cat": "Breads",   "price": null, "img": "/clients/pene_bakes/images/salara.jpg",       "tag": "",             "desc": "Soft swirled bread filled with bright red sweetened coconut." },
-    { "id": "tennis-rolls", "name": "Tennis Rolls",          "cat": "Breads",   "price": null, "img": "/clients/pene_bakes/images/tennis-rolls.jpg", "tag": "",             "desc": "Soft, lightly sweet glazed bread rolls — a breakfast favourite." },
-    { "id": "cassava-pone", "name": "Cassava Pone",          "cat": "Cakes",    "price": null, "img": "/clients/pene_bakes/images/cassava-pone.jpg", "tag": "",             "desc": "Dense, chewy spiced cassava and coconut bake, cut into squares." }
+    { "id": "bake-saltfish", "name": "Bake & Saltfish", "cat": "Bake & Saltfish", "price": null, "img": null, "tag": "Guyanese breakfast", "desc": "Golden fried bakes served with saltfish sautéed with onion, tomato and peppers. Contains fish and wheat." },
+    { "id": "pine-tarts",    "name": "Pine Tarts",      "cat": "Pastries", "price": null, "img": "/clients/pene_bakes/images/pine-tarts.jpg",   "tag": "Bestseller",    "desc": "Golden pastry pockets filled with sweet, spiced pineapple jam. A true Guyanese classic." },
+    { "id": "cheese-rolls",  "name": "Cheese Rolls",    "cat": "Pastries", "price": null, "img": "/clients/pene_bakes/images/cheese-rolls.jpg", "tag": "Fresh & flaky", "desc": "Buttery, flaky puff pastry wrapped around sharp cheddar. Best warm." },
+    { "id": "cassava-pone",  "name": "Cassava Pone",    "cat": "Cakes",    "price": null, "img": "/clients/pene_bakes/images/cassava-pone.jpg", "tag": "",              "desc": "Dense, chewy spiced cassava and coconut bake, cut into squares." },
+    { "id": "salara",        "name": "Salara (Coconut Roll)", "cat": "Limited & Seasonal", "price": null, "orderable": false, "img": "/clients/pene_bakes/images/salara.jpg",       "tag": "Limited availability", "desc": "Soft swirled bread filled with bright red sweetened coconut. Baked in small batches — ask us about the next one." },
+    { "id": "tennis-rolls",  "name": "Tennis Rolls",          "cat": "Limited & Seasonal", "price": null, "orderable": false, "img": "/clients/pene_bakes/images/tennis-rolls.jpg", "tag": "Limited availability", "desc": "Soft, lightly sweet glazed bread rolls — a breakfast favourite. Ask us about availability." }
   ]
 }

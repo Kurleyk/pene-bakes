@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import {
-  alertOps, clean, config, createCheckout, customerOrderEmail, env, hasSeasonal, ownerOrderEmail,
+  alertOps, clean, config, createCheckout, customerOrderEmail, deliveryMin, deliveryQuote, env, hasSeasonal, ownerOrderEmail,
   priceCart, rateLimited, rpc, sendEmail, validEmail,
 } from "@/lib/server"
 
@@ -56,7 +56,23 @@ export async function POST(req: NextRequest) {
   if (!priced) return bad("Your cart couldn't be read — please refresh and try again.")
   const method = body?.payment_method
   if (!["card", "qr", "collection"].includes(method)) return bad("Please choose a payment option.")
-  if (method === "card" && (!config.cardEnabled() || !priced.allPriced)) return bad("Card payment isn't available for this order yet — please choose another option.")
+  // Fulfilment: collection or delivery (fee always decided here, never by the browser)
+  const fulfilment = body?.fulfilment === "delivery" ? "delivery" : "collection"
+  let delivery: { address: string; zip: string; zoneId: string; zoneLabel: string; fee: number | null } | null = null
+  if (fulfilment === "delivery") {
+    const address = clean(body?.delivery_address, 300)
+    const zip = clean(body?.delivery_zip, 5)
+    if (address.length < 6) return bad("Please enter your full delivery address.")
+    const q = deliveryQuote(zip)
+    if (!q) return bad("Sorry, we don't deliver to that ZIP code yet — please choose collection or contact us.")
+    const min = deliveryMin()
+    if (min != null && priced.subtotal != null && priced.subtotal < min) return bad(`Delivery orders must be at least $${(min / 100).toFixed(2)}.`)
+    delivery = { address, zip, zoneId: q.zone.id, zoneLabel: q.zone.label, fee: q.fee }
+  }
+  const fullyPriced = priced.allPriced && (!delivery || delivery.fee != null)
+  const total = fullyPriced ? (priced.subtotal as number) + (delivery?.fee ?? 0) : null
+
+  if (method === "card" && (!config.cardEnabled() || !fullyPriced)) return bad("Card payment isn't available for this order yet — please choose another option.")
   if (method === "qr" && !config.qrEnabled()) return bad("QR payment isn't available yet — please choose another option.")
 
   const order = {
@@ -67,6 +83,12 @@ export async function POST(req: NextRequest) {
     lines: priced.lines,
     subtotal: priced.subtotal,
     payment_method: method,
+    fulfilment,
+    delivery_address: delivery?.address,
+    delivery_zip: delivery?.zip,
+    delivery_zone_label: delivery?.zoneLabel,
+    delivery_fee: delivery?.fee ?? null,
+    total,
   }
 
   let ref: string
@@ -76,7 +98,9 @@ export async function POST(req: NextRequest) {
       p_order: {
         name, email, phone: order.phone, notes: order.notes, collection_date: order.collection_date,
         items: priced.lines, subtotal_cents: priced.subtotal ?? "",
-        pricing_status: priced.allPriced ? "priced" : "tbc",
+        pricing_status: fullyPriced ? "priced" : "tbc",
+        fulfilment, delivery_address: delivery?.address ?? "", delivery_zip: delivery?.zip ?? "",
+        delivery_zone: delivery?.zoneId ?? "", delivery_fee_cents: delivery?.fee ?? "", total_cents: total ?? "",
         payment_method: method,
         payment_status: method === "card" ? "pending" : method === "qr" ? "awaiting_transfer" : "pay_on_collection",
       },
@@ -92,7 +116,7 @@ export async function POST(req: NextRequest) {
   // Card: send the customer to Stripe; notifications go out when payment is confirmed (webhook).
   if (method === "card") {
     try {
-      const session = await createCheckout(ref, email, priced.lines)
+      const session = await createCheckout(ref, email, priced.lines, delivery ? { label: delivery.zoneLabel, fee: delivery.fee as number } : undefined)
       await rpc("pb_set_session", { p_ref: ref, p_session: session.id })
       return NextResponse.json({ ok: true, ref, redirect: session.url })
     } catch (e: any) {

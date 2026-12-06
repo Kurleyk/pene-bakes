@@ -2,7 +2,7 @@
 import crypto from "node:crypto"
 import catalog from "./catalog.json"
 
-type Product = { id: string; name: string; price: number | null; seasonal?: boolean }
+type Product = { id: string; name: string; price: number | null; seasonal?: boolean; orderable?: boolean }
 const PRODUCTS = catalog.products as Product[]
 
 export const env = {
@@ -35,13 +35,24 @@ export function priceCart(raw: unknown): { lines: Line[]; subtotal: number | nul
   for (const r of raw) {
     const p = PRODUCTS.find((x) => x.id === (r as any)?.id)
     const qty = Number((r as any)?.qty)
-    if (!p || !Number.isInteger(qty) || qty < 1 || qty > 50) return null
+    if (!p || p.orderable === false || !Number.isInteger(qty) || qty < 1 || qty > 50) return null
     lines.push({ id: p.id, name: p.name, qty, unit_cents: p.price, line_cents: p.price == null ? null : p.price * qty })
   }
   const allPriced = lines.every((l) => l.line_cents != null)
   const subtotal = allPriced ? lines.reduce((s, l) => s + (l.line_cents as number), 0) : null
   return { lines, subtotal, allPriced }
 }
+type Zone = { id: string; label: string; zipPrefixes: string[]; fee: number | null; note?: string }
+const DELIVERY = catalog.delivery as { enabled: boolean; minOrderCents: number | null; zones: Zone[] }
+
+/** Server-side delivery quote from the ZIP code. Returns null when we don't deliver there. */
+export function deliveryQuote(zip: string): { zone: Zone; fee: number | null } | null {
+  if (!DELIVERY.enabled || !/^\d{5}$/.test(zip)) return null
+  const zone = DELIVERY.zones.find((z) => z.zipPrefixes.some((p) => zip.startsWith(p)))
+  return zone ? { zone, fee: zone.fee } : null
+}
+export const deliveryMin = () => DELIVERY.minOrderCents
+
 export const hasSeasonal = (lines: Line[]) => lines.some((l) => PRODUCTS.find((p) => p.id === l.id)?.seasonal)
 export const money = (c: number | null) => (c == null ? "$ — (TBC)" : "$" + (c / 100).toFixed(2))
 
@@ -101,17 +112,23 @@ const PAY_LABEL: Record<string, string> = {
   collection: "Pay on collection",
 }
 
-export function orderTable(lines: Line[], subtotal: number | null) {
+export function orderTable(lines: Line[], subtotal: number | null, o?: any) {
   const rows = lines.map((l) => `<tr><td style="padding:4px 0">${l.qty} × ${esc(l.name)}</td><td style="text-align:right">${money(l.line_cents)}</td></tr>`).join("")
-  return `<table style="width:100%;border-collapse:collapse">${rows}<tr><td style="padding-top:8px;border-top:1px solid #eaddc7"><b>Total</b></td><td style="text-align:right;padding-top:8px;border-top:1px solid #eaddc7"><b>${money(subtotal)}</b></td></tr></table>`
+  const del = o?.fulfilment === "delivery" ? `<tr><td style="padding:4px 0">Delivery (${esc(o.delivery_zone_label || "")})</td><td style="text-align:right">${money(o.delivery_fee)}</td></tr>` : ""
+  const total = o ? o.total : subtotal
+  return `<table style="width:100%;border-collapse:collapse">${rows}${del}<tr><td style="padding-top:8px;border-top:1px solid #eaddc7"><b>Total</b></td><td style="text-align:right;padding-top:8px;border-top:1px solid #eaddc7"><b>${money(total)}</b></td></tr></table>`
 }
+const fulfilLine = (o: any) =>
+  o.fulfilment === "delivery"
+    ? `<b>Delivery to:</b> ${esc(o.delivery_address || "")} ${esc(o.delivery_zip || "")}<br>`
+    : `<b>Collection</b><br>`
 
 export function ownerOrderEmail(o: any) {
   return shell(
     `<h2 style="margin-top:0">New order ${esc(o.ref)}</h2>
      <p><b>${esc(o.name)}</b><br>${esc(o.email)}${o.phone ? "<br>" + esc(o.phone) : ""}</p>
-     ${orderTable(o.lines, o.subtotal)}
-     <p><b>Payment:</b> ${PAY_LABEL[o.payment_method]}<br>
+     ${orderTable(o.lines, o.subtotal, o)}
+     <p>${fulfilLine(o)}<b>Payment:</b> ${PAY_LABEL[o.payment_method]}<br>
      ${o.collection_date ? `<b>Collection:</b> ${esc(o.collection_date)}<br>` : ""}
      ${o.notes ? `<b>Notes:</b> ${esc(o.notes)}` : ""}</p>
      ${o.payment_method === "qr" ? `<p style="background:#f6e2b3;padding:10px">Check your payment app for a transfer referencing <b>${esc(o.ref)}</b> before baking.</p>` : ""}
@@ -129,15 +146,16 @@ export function customerOrderEmail(o: any) {
   return shell(
     `<h2 style="margin-top:0">Thank you, ${esc(o.name.split(" ")[0])}!</h2>
      <p>We've received your order <b>${esc(o.ref)}</b>.</p>
-     ${orderTable(o.lines, o.subtotal)}
+     ${orderTable(o.lines, o.subtotal, o)}
+     <p>${fulfilLine(o)}</p>
      <p>${pay}</p>
-     <p>${o.subtotal == null ? "Some prices are still being confirmed — we'll send your final total before baking. " : ""}We'll confirm your collection date and time by email.</p>
+     <p>${o.total == null ? "Some prices are still being confirmed — we'll send your final total before baking. " : ""}We'll confirm your ${o.fulfilment === "delivery" ? "delivery" : "collection"} date and time by email.</p>
      <p>Any questions? Just reply to this email.</p>`,
   )
 }
 
 /* ---------- Stripe (REST, no SDK) ---------- */
-export async function createCheckout(ref: string, email: string, lines: Line[]) {
+export async function createCheckout(ref: string, email: string, lines: Line[], delivery?: { label: string; fee: number }) {
   const p = new URLSearchParams()
   p.set("mode", "payment")
   p.set("customer_email", email)
@@ -153,6 +171,13 @@ export async function createCheckout(ref: string, email: string, lines: Line[]) 
     p.set(`line_items[${i}][price_data][unit_amount]`, String(l.unit_cents))
     p.set(`line_items[${i}][price_data][product_data][name]`, l.name)
   })
+  if (delivery) {
+    const i = lines.length
+    p.set(`line_items[${i}][quantity]`, "1")
+    p.set(`line_items[${i}][price_data][currency]`, "usd")
+    p.set(`line_items[${i}][price_data][unit_amount]`, String(delivery.fee))
+    p.set(`line_items[${i}][price_data][product_data][name]`, `Delivery — ${delivery.label}`)
+  }
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.stripeKey}`, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": `pb-${ref}` },
