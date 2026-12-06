@@ -341,7 +341,7 @@
           <div><b>10&quot; &middot; from $100</b><span>For a large gathering &middot; serves ~38</span></div>
         </div>
         <p style="font-size:14px">8&quot; and 10&quot; available with or without icing. All-Occasion Sponge Cake also available year-round from $40.</p>
-        <p style="font-size:14px">Last Christmas pickup: <b>Wed 23 Dec</b> &middot; Order by <b>Mon 21 Dec</b> (48 hours&apos; notice) &middot; Contains alcohol (rum).</p>
+        <p style="font-size:14px">Last Christmas pickup: <b>Wed 23 Dec</b> &middot; Order by <b>Mon 21 Dec</b> (48 hours&apos; notice) &middot; Closed 24&ndash;26 Dec &amp; 31 Dec&ndash;1 Jan &middot; Contains alcohol (rum).</p>
         <a href="#menu" class="btn btn-gold" id="xmasCta">Pre-order now</a>
       </div>
     </div>
@@ -650,7 +650,7 @@
     var minD = new Date(Date.now() + (XMAS.noticeHours||48)*3600*1000), pad=function(n){return (n<10?"0":"")+n};
     var minStr = minD.getFullYear()+"-"+pad(minD.getMonth()+1)+"-"+pad(minD.getDate());
     var dateField = '<label for="oDate">Preferred pickup / delivery date</label><input id="oDate" type="date" required min="'+minStr+'" />'+
-      '<p class="note" style="text-align:left;margin-top:-8px">We need at least 48 hours&#39; notice.'+(XMAS.note?' &#127876; '+esc(XMAS.note):'')+'</p>';
+      '<p class="note" style="text-align:left;margin-top:-8px">We need at least 48 hours&#39; notice.'+(XMAS.note?' &#127876; '+esc(XMAS.note):'')+(XMAS.closedNote?' '+esc(XMAS.closedNote):'')+'</p>';
     var opt = function(v,label,sub,on){
       return '<label class="pay-opt'+(on?'':' off')+'"><input type="radio" name="pay" value="'+v+'"'+(on?'':' disabled')+' />'+
         '<span><b>'+label+'</b><small>'+sub+'</small></span></label>';
@@ -714,6 +714,7 @@
     if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Please enter your name and a valid email."; return; }
     var dateEl = $("#oDate");
     if (!dateEl.value || dateEl.value < dateEl.min) { err.textContent = "Please choose a date at least 48 hours from now."; return; }
+    if ((XMAS.closedDates||[]).indexOf(dateEl.value) > -1) { err.textContent = "Sorry, we're closed on that date — please choose another day."; return; }
     if (!pay) { err.textContent = "Please choose how you'd like to pay."; return; }
     if (fulfil==="delivery") {
       if ($("#oAddr").value.trim().length < 6) { err.textContent = "Please enter your delivery address."; return; }

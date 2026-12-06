@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import {
-  alertOps, clean, config, createCheckout, customerOrderEmail, deliveryMin, deliveryQuote, env, hasSeasonal, ownerOrderEmail,
+  alertOps, clean, config, isClosedDate, createCheckout, customerOrderEmail, deliveryMin, deliveryQuote, env, hasSeasonal, ownerOrderEmail,
   priceCart, rateLimited, rpc, sendEmail, validEmail,
 } from "@/lib/server"
 
@@ -79,6 +79,7 @@ export async function POST(req: NextRequest) {
   const requested = clean(body?.collection_date, 10)
   const earliest = new Date(Date.now() + 48 * 3600 * 1000).toLocaleDateString("en-CA", { timeZone: "America/New_York" })
   if (!/^\d{4}-\d{2}-\d{2}$/.test(requested) || requested < earliest) return bad("Please choose a date at least 48 hours from now.")
+  if (isClosedDate(requested)) return bad("Sorry, we're closed on that date — please choose another day.")
 
   const order = {
     name, email,

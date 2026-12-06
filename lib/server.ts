@@ -58,6 +58,7 @@ export function deliveryQuote(zip: string): { zone: Zone; fee: number | null } |
   return zone ? { zone, fee: zone.fee } : null
 }
 export const deliveryMin = () => DELIVERY.minOrderCents
+export const isClosedDate = (d: string) => ((catalog.christmas as any).closedDates || []).includes(d)
 
 export const hasSeasonal = (lines: Line[]) => lines.some((l) => PRODUCTS.find((p) => p.id === l.id)?.seasonal)
 export const money = (c: number | null) => (c == null ? "$ — (TBC)" : "$" + (c / 100).toFixed(2))
