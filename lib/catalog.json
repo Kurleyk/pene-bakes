@@ -13,64 +13,235 @@
     "days": "TBC",
     "note": "Delivery fees cover driver time, fuel, tolls and careful handling. Delivery days confirmed by email.",
     "zones": [
-      { "id": "queens",    "label": "Queens",                      "zipPrefixes": ["110", "111", "113", "114", "116"], "fee": null },
-      { "id": "brooklyn",  "label": "Brooklyn",                    "zipPrefixes": ["112"],                              "fee": null },
-      { "id": "nassau",    "label": "Nassau County (Long Island)", "zipPrefixes": ["115", "117"],                       "fee": null },
-      { "id": "bronx",     "label": "The Bronx",                   "zipPrefixes": ["104"],                              "fee": null },
-      { "id": "manhattan", "label": "Manhattan",                   "zipPrefixes": ["100", "101", "102"],                "fee": null, "note": "includes Manhattan congestion toll" }
+      {
+        "id": "queens",
+        "label": "Queens",
+        "zipPrefixes": [
+          "110",
+          "111",
+          "113",
+          "114",
+          "116"
+        ],
+        "fee": null
+      },
+      {
+        "id": "brooklyn",
+        "label": "Brooklyn",
+        "zipPrefixes": [
+          "112"
+        ],
+        "fee": null
+      },
+      {
+        "id": "nassau",
+        "label": "Nassau County (Long Island)",
+        "zipPrefixes": [
+          "115",
+          "117"
+        ],
+        "fee": null
+      },
+      {
+        "id": "bronx",
+        "label": "The Bronx",
+        "zipPrefixes": [
+          "104"
+        ],
+        "fee": null
+      },
+      {
+        "id": "manhattan",
+        "label": "Manhattan",
+        "zipPrefixes": [
+          "100",
+          "101",
+          "102"
+        ],
+        "fee": null,
+        "note": "includes Manhattan congestion toll"
+      }
     ]
   },
   "servingsNote": "Single-tier, dense cakes — cut in small slices (about 1\" x 2\"). Servings are approximate.",
   "products": [
     {
-      "id": "black-cake", "name": "Guyanese Black Cake", "cat": "Cakes", "seasonal": true,
-      "img": "/clients/pene_bakes/images/black-cake-slice.jpg", "tag": "Christmas favourite",
+      "id": "black-cake",
+      "name": "Guyanese Black Cake",
+      "cat": "Cakes",
+      "seasonal": true,
+      "img": "/clients/pene_bakes/images/black-cake-slice.jpg",
+      "tag": "Christmas favourite",
       "desc": "Rich, dark rum-soaked fruit cake made the traditional Guyanese way. Dense, so a little goes a long way. Contains alcohol (rum).",
       "options": [
-        { "id": "black-6",        "label": "6\" round",              "serves": "about 12", "price": 5000 },
-        { "id": "black-8",        "label": "8\" round, no icing",    "serves": "about 24", "price": 7500 },
-        { "id": "black-8-iced",   "label": "8\" round, iced",        "serves": "about 24", "price": 8500 },
-        { "id": "black-9-heart",  "label": "9\" heart",              "serves": "about 28", "price": 9500 },
-        { "id": "black-10",       "label": "10\" round, no icing",   "serves": "about 38", "price": 10000 },
-        { "id": "black-10-iced",  "label": "10\" round, iced",       "serves": "about 38", "price": 13500 }
+        {
+          "id": "black-6",
+          "label": "6\" round",
+          "serves": "about 12",
+          "price": 5000
+        },
+        {
+          "id": "black-8",
+          "label": "8\" round, no icing",
+          "serves": "about 24",
+          "price": 7500
+        },
+        {
+          "id": "black-8-iced",
+          "label": "8\" round, iced",
+          "serves": "about 24",
+          "price": 8500
+        },
+        {
+          "id": "black-9-heart",
+          "label": "9\" heart",
+          "serves": "about 28",
+          "price": 9500
+        },
+        {
+          "id": "black-10",
+          "label": "10\" round, no icing",
+          "serves": "about 38",
+          "price": 10000
+        },
+        {
+          "id": "black-10-iced",
+          "label": "10\" round, iced",
+          "serves": "about 38",
+          "price": 13500
+        }
       ]
     },
     {
-      "id": "plain-cake", "name": "Plain Cake", "cat": "Cakes",
-      "img": null, "tag": "",
+      "id": "plain-cake",
+      "name": "Plain Cake",
+      "cat": "Cakes",
+      "img": null,
+      "tag": "",
       "desc": "Classic Guyanese plain cake — buttery, moist and dense. Perfect with a cup of tea or for any celebration.",
       "options": [
-        { "id": "plain-6",       "label": "6\" round", "serves": "about 12", "price": 4000 },
-        { "id": "plain-8",       "label": "8\" round", "serves": "about 24", "price": 6000 },
-        { "id": "plain-9-heart", "label": "9\" heart", "serves": "about 28", "price": 5000 },
-        { "id": "plain-10",      "label": "10\" round", "serves": "about 38", "price": 7500 }
+        {
+          "id": "plain-6",
+          "label": "6\" round",
+          "serves": "about 12",
+          "price": 4000
+        },
+        {
+          "id": "plain-8",
+          "label": "8\" round",
+          "serves": "about 24",
+          "price": 6000
+        },
+        {
+          "id": "plain-9-heart",
+          "label": "9\" heart",
+          "serves": "about 28",
+          "price": 5000
+        },
+        {
+          "id": "plain-10",
+          "label": "10\" round",
+          "serves": "about 38",
+          "price": 7500
+        }
       ]
     },
     {
-      "id": "patties", "name": "Patties", "cat": "Patties",
-      "img": null, "tag": "Sold by the dozen",
+      "id": "patties",
+      "name": "Patties",
+      "cat": "Patties",
+      "img": "/clients/pene_bakes/images/patties.jpg",
+      "tag": "Sold by the dozen",
       "desc": "Flaky, golden pastry with a well-seasoned filling. Choose your filling — sold by the dozen.",
       "options": [
-        { "id": "patties-beef",    "label": "Beef — dozen",    "price": 2300 },
-        { "id": "patties-chicken", "label": "Chicken — dozen", "price": 2300 },
-        { "id": "patties-turkey",  "label": "Turkey — dozen",  "price": 2300 },
-        { "id": "patties-veggie",  "label": "Veggie — dozen",  "price": 2300 }
+        {
+          "id": "patties-beef",
+          "label": "Beef — dozen",
+          "price": 2300
+        },
+        {
+          "id": "patties-chicken",
+          "label": "Chicken — dozen",
+          "price": 2300
+        },
+        {
+          "id": "patties-turkey",
+          "label": "Turkey — dozen",
+          "price": 2300
+        },
+        {
+          "id": "patties-veggie",
+          "label": "Veggie — dozen",
+          "price": 2300
+        }
       ]
     },
     {
-      "id": "cheese-straws", "name": "Cheese Straws", "cat": "Pastries",
-      "img": null, "tag": "Party favourite",
+      "id": "cheese-straws",
+      "name": "Cheese Straws",
+      "cat": "Pastries",
+      "img": null,
+      "tag": "Party favourite",
       "desc": "Crisp, cheesy pastry straws — perfect for parties and sharing.",
       "options": [
-        { "id": "cheese-straws-small", "label": "Small pan", "price": 5500 },
-        { "id": "cheese-straws-large", "label": "Large pan", "price": 11000 }
+        {
+          "id": "cheese-straws-small",
+          "label": "Small pan",
+          "price": 5500
+        },
+        {
+          "id": "cheese-straws-large",
+          "label": "Large pan",
+          "price": 11000
+        }
       ]
     },
-    { "id": "cheese-rolls",  "name": "Cheese Rolls",    "cat": "Pastries",        "price": null, "img": "/clients/pene_bakes/images/cheese-rolls.jpg", "tag": "Fresh & flaky", "desc": "Buttery, flaky pastry wrapped around sharp cheddar. Best warm." },
-    { "id": "pine-tarts",    "name": "Pine Tarts",      "cat": "Pastries",        "price": null, "img": "/clients/pene_bakes/images/pine-tarts.jpg",   "tag": "",              "desc": "Golden pastry pockets filled with sweet, spiced pineapple jam. A true Guyanese classic." },
-    { "id": "bake-saltfish", "name": "Bake & Saltfish", "cat": "Bake & Saltfish", "price": null, "img": null, "tag": "Guyanese breakfast", "desc": "Golden fried bakes served with saltfish sautéed with onion, tomato and peppers. Contains fish and wheat." },
-    { "id": "cassava-pone",  "name": "Cassava Pone",    "cat": "Limited & Seasonal", "price": null, "orderable": false, "img": "/clients/pene_bakes/images/cassava-pone.jpg", "tag": "Limited availability", "desc": "Dense, chewy spiced cassava and coconut bake. Ask us about the next batch." },
-    { "id": "salara",        "name": "Salara (Coconut Roll)", "cat": "Limited & Seasonal", "price": null, "orderable": false, "img": "/clients/pene_bakes/images/salara.jpg",       "tag": "Limited availability", "desc": "Soft swirled bread filled with bright red sweetened coconut. Baked in small batches — ask us about the next one." },
-    { "id": "tennis-rolls",  "name": "Tennis Rolls",          "cat": "Limited & Seasonal", "price": null, "orderable": false, "img": "/clients/pene_bakes/images/tennis-rolls.jpg", "tag": "Limited availability", "desc": "Soft, lightly sweet glazed bread rolls — a breakfast favourite. Ask us about availability." }
+    {
+      "id": "cheese-rolls",
+      "name": "Cheese Rolls",
+      "cat": "Pastries",
+      "price": null,
+      "img": "/clients/pene_bakes/images/cheese-rolls.jpg",
+      "tag": "Fresh & flaky",
+      "desc": "Buttery, flaky pastry wrapped around sharp cheddar. Best warm."
+    },
+    {
+      "id": "pine-tarts",
+      "name": "Pine Tarts",
+      "cat": "Pastries",
+      "price": null,
+      "img": "/clients/pene_bakes/images/pine-tarts.jpg",
+      "tag": "",
+      "desc": "Golden pastry pockets filled with sweet, spiced pineapple jam. A true Guyanese classic."
+    },
+    {
+      "id": "bake-saltfish",
+      "name": "Bake & Saltfish",
+      "cat": "Bake & Saltfish",
+      "price": null,
+      "img": null,
+      "tag": "Guyanese breakfast",
+      "desc": "Golden fried bakes served with saltfish sautéed with onion, tomato and peppers. Contains fish and wheat."
+    },
+    {
+      "id": "cassava-pone",
+      "name": "Cassava Pone",
+      "cat": "Limited & Seasonal",
+      "price": null,
+      "orderable": false,
+      "img": "/clients/pene_bakes/images/cassava-pone.jpg",
+      "tag": "Limited availability",
+      "desc": "Dense, chewy spiced cassava and coconut bake. Ask us about the next batch."
+    },
+    {
+      "id": "salara",
+      "name": "Salara (Coconut Roll)",
+      "cat": "Limited & Seasonal",
+      "price": null,
+      "orderable": false,
+      "img": "/clients/pene_bakes/images/salara.jpg",
+      "tag": "Limited availability",
+      "desc": "Soft swirled bread filled with bright red sweetened coconut. Baked in small batches — ask us about the next one."
+    }
   ]
 }
