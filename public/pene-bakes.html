@@ -248,6 +248,7 @@
   .sizes b{display:block;font-family:"Fraunces",serif;font-size:20px}
   .sizes span{font-size:13px;color:#fde8e4}
   .card.seasonal{outline:2px solid #c0392b}
+  select.opt{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;margin:4px 0 10px;background:#fff}
   .serves{font-size:13px;color:var(--muted);margin:-4px 0 8px}
   .price small{font-size:12px;color:var(--muted);font-family:"Nunito Sans",sans-serif}
   form.checkout label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
@@ -297,7 +298,7 @@
       <div>
         <span class="eyebrow">Guyanese &amp; Caribbean bakery</span>
         <h1>Baked with love, the way home tastes.</h1>
-        <p class="lead">Pine tarts, cheese rolls, black cake and bake &amp; saltfish — made fresh from family recipes passed down through generations.</p>
+        <p class="lead">Black cake, plain cake, patties, cheese straws and more — made fresh from family recipes passed down through generations.</p>
         <div class="hero-cta">
           <a href="#christmas" class="btn btn-gold">Pre-order Black Cake</a>
           <a href="#menu" class="btn btn-ghost">See the Menu</a>
@@ -307,7 +308,7 @@
         <img src="/clients/pene_bakes/images/hero-bakery.jpg" alt="A spread of freshly baked Guyanese and Caribbean pastries on a wooden table" />
         <div class="hero-badge">
           <span class="dot" aria-hidden="true">&#9733;</span>
-          <div><b>Christmas orders open</b><span>Black cake in 6", 10" &amp; 12"</span></div>
+          <div><b>Christmas orders open</b><span>Black cake from $50</span></div>
         </div>
       </div>
     </div>
@@ -330,12 +331,14 @@
       <div>
         <span class="eyebrow">&#127876; Christmas pre-orders</span>
         <h2>Traditional Guyanese Black Cake</h2>
-        <p>Dark, rich and rum-soaked, baked the way it&apos;s been made for generations. Three sizes, so there&apos;s one for every table.</p>
+        <p>Dark, rich and rum-soaked, baked the way it&apos;s been made for generations. Dense and generous &mdash; cut in small slices, so a little goes a long way.</p>
         <div class="sizes">
-          <div><b>6&quot;</b><span>Perfect for a couple</span></div>
-          <div><b>10&quot;</b><span>Perfect for the family</span></div>
-          <div><b>12&quot;</b><span>Perfect for a large gathering</span></div>
+          <div><b>6&quot; &middot; $50</b><span>For a couple &middot; serves ~12</span></div>
+          <div><b>8&quot; &middot; from $75</b><span>For the family &middot; serves ~24</span></div>
+          <div><b>9&quot; heart &middot; $95</b><span>A gift to share &middot; serves ~28</span></div>
+          <div><b>10&quot; &middot; from $100</b><span>For a large gathering &middot; serves ~38</span></div>
         </div>
+        <p style="font-size:14px">8&quot; and 10&quot; available with or without icing. Plain cake also available from $40.</p>
         <p style="font-size:14px">Collection dates: <b>TBC</b> &middot; Last order date: <b>TBC</b> &middot; Contains alcohol (rum).</p>
         <a href="#menu" class="btn btn-gold" id="xmasCta">Pre-order now</a>
       </div>
@@ -505,7 +508,7 @@
 (function(){
   var BASE = "/clients/pene_bakes";
   var PRODUCTS = [], CATS = ["All"], PAY = {card:false, qr:false, qrLabel:""}, XMAS = {}, DEL = {zones:[]};
-  var fulfil = "collection";
+  var fulfil = "collection", SERV = "";
   var cart = {}; // id -> qty
   var activeCat = "All";
   var busy = false;
@@ -513,17 +516,25 @@
   var $ = function(s){return document.querySelector(s)};
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function money(c){return c==null ? "$ —" : "$" + (c/100).toFixed(2)}
-  function find(id){for(var i=0;i<PRODUCTS.length;i++){if(PRODUCTS[i].id===id)return PRODUCTS[i]}return null}
+  var ITEMS = {};
+  function buildItems(){
+    ITEMS = {};
+    PRODUCTS.forEach(function(p){
+      if (p.options) p.options.forEach(function(o){ ITEMS[o.id] = {id:o.id, name:p.name+" — "+o.label, price:o.price, img:p.img, seasonal:p.seasonal}; });
+      else ITEMS[p.id] = {id:p.id, name:p.name, price:p.price==null?null:p.price, img:p.img, seasonal:p.seasonal, orderable:p.orderable};
+    });
+  }
+  function find(id){ var it = ITEMS[id]; return it && it.orderable!==false ? it : null; }
 
   /* Load the live catalog (prices are set on the server) */
   function load(){
     fetch(BASE + "/api/catalog", {cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
-      PRODUCTS = d.products || []; PAY = d.payments || PAY; XMAS = d.christmas || {}; DEL = d.delivery || DEL;
+      PRODUCTS = d.products || []; PAY = d.payments || PAY; XMAS = d.christmas || {}; DEL = d.delivery || DEL; SERV = d.servingsNote || ""; buildItems();
       try { cart = JSON.parse(sessionStorage.getItem("pb_cart")||"{}") || {}; } catch(e){ cart = {}; }
       for (var k in cart) { if(!find(k)) delete cart[k]; }
       var seen = {}; CATS = ["All"];
       PRODUCTS.forEach(function(p){ if(!seen[p.cat]){ seen[p.cat]=1; CATS.push(p.cat); } });
-      if (seen["Christmas"]) activeCat = "Christmas";
+      if (seen["Cakes"]) activeCat = "Cakes";
       renderFilters(); renderMenu(); renderCart(); updateCount(); returnFromPayment();
     }).catch(function(){
       $("#menuGrid").innerHTML = '<p class="empty">Our menu couldn&#39;t load just now — please refresh, or call us to order.</p>';
@@ -552,20 +563,29 @@
         '<div class="thumb">'+(p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy" />':'<div class="ph">Photo coming soon</div>')+
         (p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+'</div>'+
         '<div class="body"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+
-        (p.seasonal ? '<p class="serves">Serves: '+(p.serves?esc(p.serves):'TBC')+'</p>' : '')+
-        '<div class="row"><span class="price">'+(p.orderable===false?'<small>Limited availability</small>':money(p.price)+(p.price==null?' <small>TBC</small>':''))+'</span>'+
-        (p.orderable===false ? '<button class="btn btn-ghost-dark ask" data-ask="'+esc(p.name)+'">Ask about it</button>' : '<button class="btn btn-gold add" data-add="'+esc(p.id)+'">'+(p.seasonal?'Pre-order':'Add to cart')+'</button>')+'</div></div>';
+        (p.options
+          ? '<select class="opt" aria-label="Choose size or type for '+esc(p.name)+'">'+p.options.map(function(o){
+              return '<option value="'+esc(o.id)+'">'+esc(o.label)+(o.serves?' · serves '+esc(o.serves):'')+' — '+money(o.price)+'</option>'; }).join("")+'</select>'+
+            (p.cat==="Cakes" && SERV ? '<p class="serves">'+esc(SERV)+'</p>' : '')+
+            '<div class="row"><span class="price">'+fromPrice(p)+'</span><button class="btn btn-gold add" data-add-opt="1">Add to cart</button></div></div>'
+          : '<div class="row"><span class="price">'+(p.orderable===false?'<small>Limited availability</small>':money(p.price)+(p.price==null?' <small>TBC</small>':''))+'</span>'+
+            (p.orderable===false ? '<button class="btn btn-ghost-dark ask" data-ask="'+esc(p.name)+'">Ask about it</button>' : '<button class="btn btn-gold add" data-add="'+esc(p.id)+'">Add to cart</button>')+'</div></div>');
       g.appendChild(card);
     });
     g.querySelectorAll("[data-ask]").forEach(function(btn){
       btn.onclick = function(){ var m=$("#cmsg"); m.value = "Hi, I'd like to know when "+btn.getAttribute("data-ask")+" will next be available."; $("#contact").scrollIntoView({behavior:"smooth"}); $("#cname").focus({preventScroll:true}); };
+    });
+    g.querySelectorAll("[data-add-opt]").forEach(function(btn){
+      btn.onclick = function(){ addToCart(btn.closest(".body").querySelector("select.opt").value); };
     });
     g.querySelectorAll("[data-add]").forEach(function(btn){
       btn.onclick = function(){ addToCart(btn.getAttribute("data-add")); };
     });
   }
 
+  function fromPrice(p){ var ps = p.options.map(function(o){return o.price}).filter(function(x){return x!=null}); if(!ps.length) return money(null)+' <small>TBC</small>'; return '<small>from</small> '+money(Math.min.apply(null, ps)); }
   function addToCart(id){
+    if (!find(id)) return;
     cart[id] = Math.min((cart[id]||0) + 1, 50);
     save(); updateCount(); renderCart();
     showToast(find(id).name + " added to cart");

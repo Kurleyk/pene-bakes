@@ -3,7 +3,13 @@ import crypto from "node:crypto"
 import catalog from "./catalog.json"
 
 type Product = { id: string; name: string; price: number | null; seasonal?: boolean; orderable?: boolean }
-const PRODUCTS = catalog.products as Product[]
+type RawProduct = Omit<Product, "price"> & { price?: number | null; options?: { id: string; label: string; price: number | null }[] }
+// Flatten size/flavour options into individually orderable items (option id = cart id)
+const PRODUCTS: Product[] = (catalog.products as RawProduct[]).flatMap((p) =>
+  p.options
+    ? p.options.map((o) => ({ id: o.id, name: `${p.name} — ${o.label}`, price: o.price, seasonal: p.seasonal, orderable: p.orderable }))
+    : [{ id: p.id, name: p.name, price: p.price ?? null, seasonal: p.seasonal, orderable: p.orderable }],
+)
 
 export const env = {
   supabaseUrl: process.env.PB_SUPABASE_URL || "",
