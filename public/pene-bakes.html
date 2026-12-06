@@ -671,7 +671,7 @@
       '<input class="hp" id="oWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" />'+
       '<fieldset class="pays"><legend>How would you like to pay?</legend>'+
         (PAY.card ? opt("card","Pay now by card","Card, Apple Pay or Google Pay",cardOk) : '')+
-        (qrOk ? opt("qr","Bank transfer (QR code)","Scan the QR code after ordering and pay from your banking app",true) : '')+
+        (qrOk ? opt("qr","Pay by "+esc(PAY.qrLabel||"bank transfer")+" (QR code)","After ordering, scan our QR code in your banking app and pay with your order number as the memo",true) : '')+
         opt("collection","Pay on collection / delivery","Cash or card when you receive your order",true)+
       '</fieldset>'+
       '<p class="note" style="text-align:left">By ordering you agree to us using your details to prepare and confirm your order — see our <a href="#privacy" class="plink">privacy notice</a>.</p>'+
@@ -740,7 +740,7 @@
       return '<div class="r-row"><span>'+q+' &times; '+esc(p.name)+'</span><span>'+money(p.price==null?null:p.price*q)+'</span></div>';
     }).join("");
     var payMsg = pay === "card" ? "Payment received — thank you!"
-      : pay === "qr" ? 'Scan the QR code below to pay, and use <b>'+esc(ref)+'</b> as the payment note so we can match it to your order.'
+      : pay === "qr" ? 'Scan the QR code below in your banking app to pay'+(PAY.qrLabel?' with '+esc(PAY.qrLabel):'')+'. Please put <b>'+esc(ref)+'</b> in the memo so we can match it to your order.'
       : (fulfil==="delivery" ? "You'll pay on delivery." : "You'll pay when you collect your order.");
     $("#drawerTitle").textContent = "Order Received";
     $("#drawerBody").innerHTML =
