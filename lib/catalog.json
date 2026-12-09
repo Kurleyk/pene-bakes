@@ -81,7 +81,7 @@
       "seasonal": true,
       "img": "/clients/pene_bakes/images/black-cake-slice.jpg",
       "tag": "Christmas favourite",
-      "desc": "Rich, dark rum-soaked fruit cake made the traditional Guyanese way. Dense, so a little goes a long way. Contains alcohol (rum).",
+      "desc": "Rich, dark rum-soaked fruit cake made the traditional Guyanese way — enjoy it plain or beautifully iced for the occasion. Dense, so a little goes a long way. Contains alcohol (rum).",
       "options": [
         {
           "id": "black-6",
@@ -99,7 +99,8 @@
           "id": "black-8-iced",
           "label": "8\" round, iced",
           "serves": "about 24",
-          "price": 8500
+          "price": 8500,
+          "img": "/clients/pene_bakes/images/cake-wedding-roses.jpg"
         },
         {
           "id": "black-9-heart",
@@ -117,7 +118,8 @@
           "id": "black-10-iced",
           "label": "10\" round, iced",
           "serves": "about 38",
-          "price": 13500
+          "price": 13500,
+          "img": "/clients/pene_bakes/images/cake-wedding-roses.jpg"
         }
       ],
       "allergens": "Wheat (gluten), eggs, milk. May contain tree nuts. Contains alcohol (rum)."
@@ -126,36 +128,80 @@
       "id": "plain-cake",
       "name": "All-Occasion Sponge Cake",
       "cat": "Cakes",
-      "img": null,
-      "tag": "Available all year",
-      "desc": "Our light, buttery sponge — baked year-round for birthdays, anniversaries, Sunday tea or just because. Enjoy it simply as it is, or ask us to dress it up for your occasion.",
+      "img": "/clients/pene_bakes/images/cake-heart-birthday.jpg",
+      "tag": "Available all year · plain or iced",
+      "desc": "Our light, buttery sponge — baked year-round for birthdays, anniversaries, weddings, Sunday tea or just because. Choose it plain, or iced and decorated for your occasion.",
       "options": [
         {
           "id": "plain-6",
-          "label": "6\" round",
+          "label": "6\" round, no icing",
           "serves": "about 12",
           "price": 4000
         },
         {
+          "id": "plain-6-iced",
+          "label": "6\" round, iced & decorated",
+          "serves": "about 12",
+          "price": null,
+          "img": "/clients/pene_bakes/images/cake-iced-champagne.jpg"
+        },
+        {
           "id": "plain-8",
-          "label": "8\" round",
+          "label": "8\" round, no icing",
           "serves": "about 24",
           "price": 6000
         },
         {
+          "id": "plain-8-iced",
+          "label": "8\" round, iced & decorated",
+          "serves": "about 24",
+          "price": null,
+          "img": "/clients/pene_bakes/images/cake-iced-champagne.jpg"
+        },
+        {
           "id": "plain-9-heart",
-          "label": "9\" heart",
+          "label": "9\" heart, no icing",
           "serves": "about 28",
           "price": 5000
         },
         {
+          "id": "plain-9-heart-iced",
+          "label": "9\" heart, iced & decorated",
+          "serves": "about 28",
+          "price": null,
+          "img": "/clients/pene_bakes/images/cake-heart-birthday.jpg"
+        },
+        {
           "id": "plain-10",
-          "label": "10\" round",
+          "label": "10\" round, no icing",
           "serves": "about 38",
           "price": 7500
+        },
+        {
+          "id": "plain-10-iced",
+          "label": "10\" round, iced & decorated",
+          "serves": "about 38",
+          "price": null,
+          "img": "/clients/pene_bakes/images/cake-iced-champagne.jpg"
         }
       ],
-      "allergens": "Wheat (gluten), eggs, milk."
+      "allergens": "Wheat (gluten), eggs, milk. Iced cakes may contain soy and food colourings."
+    },
+    {
+      "id": "cupcakes",
+      "name": "Cupcakes",
+      "cat": "Cakes",
+      "img": "/clients/pene_bakes/images/cupcakes.jpg",
+      "tag": "Sold by the dozen",
+      "desc": "Light sponge cupcakes topped with colourful frosting — perfect for parties, birthdays and school events. Sold by the dozen.",
+      "allergens": "Wheat (gluten), eggs, milk. May contain soy.",
+      "options": [
+        {
+          "id": "cupcakes-dozen",
+          "label": "Dozen",
+          "price": 2300
+        }
+      ]
     },
     {
       "id": "patties",
@@ -193,18 +239,13 @@
       "name": "Cheese Rolls",
       "cat": "Pastries",
       "img": "/clients/pene_bakes/images/cheese-rolls.jpg",
-      "tag": "Party favourite",
-      "desc": "Buttery, flaky pastry rolled around sharp cheddar — perfect for parties and sharing.",
+      "tag": "Fresh & flaky",
+      "desc": "Buttery, flaky pastry rolled around sharp cheddar. Best warm. Sold by the dozen.",
       "options": [
         {
-          "id": "cheese-rolls-small",
-          "label": "Small pan",
-          "price": 5500
-        },
-        {
-          "id": "cheese-rolls-large",
-          "label": "Large pan",
-          "price": 11000
+          "id": "cheese-rolls-dozen",
+          "label": "Dozen",
+          "price": 2300
         }
       ],
       "allergens": "Wheat (gluten), milk. May contain eggs."
@@ -215,20 +256,31 @@
       "cat": "Pastries",
       "img": "/clients/pene_bakes/images/pine-tarts.jpg",
       "tag": "",
-      "desc": "Golden pastry pockets filled with sweet, spiced pineapple jam. A true Guyanese classic.",
+      "desc": "Golden pastry triangles filled with sweet, spiced pineapple jam. A true Guyanese classic. Sold by the dozen.",
       "options": [
         {
-          "id": "pine-tarts-small",
-          "label": "Small pan",
-          "price": 5500
-        },
-        {
-          "id": "pine-tarts-large",
-          "label": "Large pan",
-          "price": 11000
+          "id": "pine-tarts-dozen",
+          "label": "Dozen",
+          "price": 2300
         }
       ],
       "allergens": "Wheat (gluten), milk. May contain eggs."
+    },
+    {
+      "id": "cheese-straws",
+      "name": "Cheese Straws",
+      "cat": "Pastries",
+      "img": "/clients/pene_bakes/images/cheese-straws.jpg",
+      "tag": "Party favourite",
+      "desc": "Crisp, cheesy piped pastry straws — perfect for parties and sharing.",
+      "allergens": "Wheat (gluten), milk. May contain eggs.",
+      "options": [
+        {
+          "id": "cheese-straws-half-pan",
+          "label": "½ pan (approx. 2½ lbs)",
+          "price": 6500
+        }
+      ]
     },
     {
       "id": "bake-saltfish",
@@ -267,5 +319,35 @@
       "allergens": "Wheat (gluten), milk, eggs. Contains coconut."
     }
   ],
-  "allergenNote": "Made in a home kitchen that also handles milk, eggs, wheat, fish, tree nuts, peanuts, soy and sesame. We can't guarantee any product is allergen-free — please tell us about any allergies before ordering."
+  "allergenNote": "Made in a home kitchen that also handles milk, eggs, wheat, fish, tree nuts, peanuts, soy and sesame. We can't guarantee any product is allergen-free — please tell us about any allergies before ordering.",
+  "gallery": [
+    {
+      "img": "/clients/pene_bakes/images/cake-wedding-roses.jpg",
+      "alt": "Three-tier white wedding cake with sugar roses"
+    },
+    {
+      "img": "/clients/pene_bakes/images/cake-wedding-square.jpg",
+      "alt": "Square two-tier wedding cake with pink piped roses"
+    },
+    {
+      "img": "/clients/pene_bakes/images/cake-heart-birthday.jpg",
+      "alt": "Heart-shaped birthday cake with pink flowers"
+    },
+    {
+      "img": "/clients/pene_bakes/images/cake-wedding-navy.jpg",
+      "alt": "Navy, sage and white tiered wedding cake"
+    },
+    {
+      "img": "/clients/pene_bakes/images/cake-iced-champagne.jpg",
+      "alt": "White iced celebration cake with champagne topper"
+    },
+    {
+      "img": "/clients/pene_bakes/images/cake-heart-50.jpg",
+      "alt": "Heart-shaped 50th anniversary cake"
+    },
+    {
+      "img": "/clients/pene_bakes/images/fruit-platter.jpg",
+      "alt": "Fruit and cheese skewer platter for an event"
+    }
+  ]
 }

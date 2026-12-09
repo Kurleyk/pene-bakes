@@ -251,6 +251,11 @@
   select.opt{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;margin:4px 0 10px;background:#fff}
   .allergens{font-size:12.5px;color:var(--muted);margin:-4px 0 8px}
   .allergen-note{max-width:760px;margin:-8px auto 22px;text-align:center;font-size:13.5px;color:var(--muted)}
+  .gal-title{color:var(--gold);text-align:center;margin:44px 0 18px;font-size:22px}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gallery figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:1/1;background:rgba(255,255,255,.06)}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block}
+  @media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
   .serves{font-size:13px;color:var(--muted);margin:-4px 0 8px}
   .price small{font-size:12px;color:var(--muted);font-family:"Nunito Sans",sans-serif}
   form.checkout label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
@@ -340,7 +345,7 @@
           <div><b>9&quot; heart &middot; $95</b><span>A gift to share &middot; serves ~28</span></div>
           <div><b>10&quot; &middot; from $100</b><span>For a large gathering &middot; serves ~38</span></div>
         </div>
-        <p style="font-size:14px">8&quot; and 10&quot; available with or without icing. All-Occasion Sponge Cake also available year-round from $40.</p>
+        <p style="font-size:14px">8&quot; and 10&quot; available plain or beautifully iced. All-Occasion Sponge Cake also available year-round from $40, plain or iced &amp; decorated.</p>
         <p style="font-size:14px">Last Christmas pickup: <b>Wed 23 Dec</b> &middot; Order by <b>Mon 21 Dec</b> (48 hours&apos; notice) &middot; Closed 24&ndash;26 Dec &amp; 31 Dec&ndash;1 Jan &middot; Contains alcohol (rum).</p>
         <a href="#menu" class="btn btn-gold" id="xmasCta">Pre-order now</a>
       </div>
@@ -389,12 +394,12 @@
         <div class="cater-card">
           <div class="ic" aria-hidden="true">&#127874;</div>
           <h3>Celebration Cakes</h3>
-          <p>Custom black cakes and sponge cakes decorated for weddings, birthdays and anniversaries.</p>
+          <p>Black cakes and sponge cakes iced and decorated for weddings, birthdays and anniversaries &mdash; single or tiered.</p>
         </div>
         <div class="cater-card">
           <div class="ic" aria-hidden="true">&#127869;</div>
           <h3>Party Platters</h3>
-          <p>Mixed trays of pastries, cheese rolls and pine tarts — perfect for feeding a crowd.</p>
+          <p>Trays of patties, cheese rolls, pine tarts and cheese straws, plus fruit platters &mdash; perfect for feeding a crowd.</p>
         </div>
         <div class="cater-card">
           <div class="ic" aria-hidden="true">&#128241;</div>
@@ -402,6 +407,8 @@
           <p>Standing weekly orders and large-quantity baking for offices, cafés and events.</p>
         </div>
       </div>
+      <h3 class="gal-title">From Pene&apos;s kitchen</h3>
+      <div class="gallery" id="gallery"></div>
       <div style="text-align:center;margin-top:34px">
         <a href="#contact" class="btn btn-gold">Request a Quote</a>
       </div>
@@ -524,7 +531,7 @@
   function buildItems(){
     ITEMS = {};
     PRODUCTS.forEach(function(p){
-      if (p.options) p.options.forEach(function(o){ ITEMS[o.id] = {id:o.id, name:p.name+" — "+o.label, price:o.price, img:p.img, seasonal:p.seasonal}; });
+      if (p.options) p.options.forEach(function(o){ ITEMS[o.id] = {id:o.id, name:p.name+" — "+o.label, price:o.price, img:o.img||p.img, seasonal:p.seasonal}; });
       else ITEMS[p.id] = {id:p.id, name:p.name, price:p.price==null?null:p.price, img:p.img, seasonal:p.seasonal, orderable:p.orderable};
     });
   }
@@ -533,7 +540,7 @@
   /* Load the live catalog (prices are set on the server) */
   function load(){
     fetch(BASE + "/api/catalog", {cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
-      PRODUCTS = d.products || []; PAY = d.payments || PAY; XMAS = d.christmas || {}; DEL = d.delivery || DEL; SERV = d.servingsNote || ""; buildItems(); if (d.allergenNote) $("#allergenNote").textContent = "\u26A0\uFE0F " + d.allergenNote;
+      PRODUCTS = d.products || []; PAY = d.payments || PAY; XMAS = d.christmas || {}; DEL = d.delivery || DEL; SERV = d.servingsNote || ""; buildItems(); if (d.gallery) $("#gallery").innerHTML = d.gallery.map(function(g){ return '<figure><img src="'+esc(g.img)+'" alt="'+esc(g.alt)+'" loading="lazy" /></figure>'; }).join(""); if (d.allergenNote) $("#allergenNote").textContent = "\u26A0\uFE0F " + d.allergenNote;
       try { cart = JSON.parse(sessionStorage.getItem("pb_cart")||"{}") || {}; } catch(e){ cart = {}; }
       for (var k in cart) { if(!find(k)) delete cart[k]; }
       var seen = {}; CATS = ["All"];
@@ -569,7 +576,7 @@
         '<div class="body"><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+(p.allergens?'<p class="allergens"><b>Allergens:</b> '+esc(p.allergens)+'</p>':'')+
         (p.options
           ? '<select class="opt" aria-label="Choose size or type for '+esc(p.name)+'">'+p.options.map(function(o){
-              return '<option value="'+esc(o.id)+'">'+esc(o.label)+(o.serves?' · serves '+esc(o.serves):'')+' — '+money(o.price)+'</option>'; }).join("")+'</select>'+
+              return '<option value="'+esc(o.id)+'" data-img="'+esc(o.img||p.img||'')+'">'+esc(o.label)+(o.serves?' · serves '+esc(o.serves):'')+' — '+(o.price==null?'price confirmed with order':money(o.price))+'</option>'; }).join("")+'</select>'+
             (p.cat==="Cakes" && SERV ? '<p class="serves">'+esc(SERV)+'</p>' : '')+
             '<div class="row"><span class="price">'+fromPrice(p)+'</span><button class="btn btn-gold add" data-add-opt="1">Add to cart</button></div></div>'
           : '<div class="row"><span class="price">'+(p.orderable===false?'<small>'+esc(p.priceNote||'Limited availability')+'</small>':money(p.price)+(p.price==null?' <small>TBC</small>':''))+'</span>'+
@@ -578,6 +585,9 @@
     });
     g.querySelectorAll("[data-ask]").forEach(function(btn){
       btn.onclick = function(){ var m=$("#cmsg"); m.value = btn.getAttribute("data-ask-text") || ("Hi, I'd like to know when "+btn.getAttribute("data-ask")+" will next be available."); $("#contact").scrollIntoView({behavior:"smooth"}); $("#cname").focus({preventScroll:true}); };
+    });
+    g.querySelectorAll("select.opt").forEach(function(sel){
+      sel.onchange = function(){ var src = sel.options[sel.selectedIndex].getAttribute("data-img"), img = sel.closest(".card").querySelector(".thumb img"); if (img && src && img.getAttribute("src") !== src) img.src = src; };
     });
     g.querySelectorAll("[data-add-opt]").forEach(function(btn){
       btn.onclick = function(){ addToCart(btn.closest(".body").querySelector("select.opt").value); };
