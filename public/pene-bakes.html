@@ -597,7 +597,7 @@
     });
   }
 
-  function fromPrice(p){ var ps = p.options.map(function(o){return o.price}).filter(function(x){return x!=null}); if(!ps.length) return money(null)+' <small>TBC</small>'; return '<small>from</small> '+money(Math.min.apply(null, ps)); }
+  function fromPrice(p){ var ps = p.options.map(function(o){return o.price}).filter(function(x){return x!=null}); if(!ps.length) return money(null)+' <small>TBC</small>'; var lo = Math.min.apply(null, ps), one = p.options.length===1; return (one?'':'<small>from</small> ')+money(lo)+(one && /dozen/i.test(p.options[0].label)?' <small>/ dozen</small>':''); }
   function addToCart(id){
     if (!find(id)) return;
     cart[id] = Math.min((cart[id]||0) + 1, 50);
