@@ -258,16 +258,19 @@
   @media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
   .inside{background:linear-gradient(180deg,#fbf6ec,#f4ead6)}
   .inside-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .xv{margin:0;background:#fffdf8;border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 18px;box-shadow:var(--shadow)}
-  .xv svg{width:100%;height:auto;display:block;overflow:visible}
-  .xv-label{font:700 15px "Nunito Sans",sans-serif;fill:#3a2414;transition:opacity .3s}
-  .xv-leader{stroke:#c9a36a;stroke-width:1.2;stroke-dasharray:3 4}
+  .xv{margin:0;background:#fffdf8;border:1px solid var(--line);border-radius:var(--radius);padding:10px 10px 18px;box-shadow:var(--shadow)}
+  .xv-stage{position:relative;overflow:hidden;border-radius:12px}
+  .xv-stage img{width:100%;display:block;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+  .xv.on .xv-stage img{transform:scale(1)}
+  .xv-pill{position:absolute;transform:translate(-50%,-50%) translateY(8px);background:rgba(255,253,248,.92);color:#3a2414;font:700 12.5px "Nunito Sans",sans-serif;padding:4px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12);white-space:nowrap;opacity:0;transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--d) + .7s)}
+  .xv.on .xv-pill{opacity:1;transform:translate(-50%,-50%)}
+  @media(prefers-reduced-motion:reduce){.xv-stage img,.xv-pill{transition:none}}
   .xv figcaption{text-align:center;padding:4px 10px 0}
   .xv figcaption b{display:block;font-family:"Fraunces",serif;font-size:21px;color:var(--green-deep)}
   .xv figcaption span{color:var(--muted);font-size:14.5px}
   .xv-note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:16px}
   @media(max-width:900px){.inside-grid{grid-template-columns:1fr}}
-  @media(max-width:600px){.xv-label{font-size:21px}.xv{padding:8px 6px 16px}}
+  @media(max-width:600px){.xv-pill{font-size:10px;padding:3px 6px}}
   .serves{font-size:13px;color:var(--muted);margin:-4px 0 8px}
   .price small{font-size:12px;color:var(--muted);font-family:"Nunito Sans",sans-serif}
   form.checkout label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
@@ -374,16 +377,16 @@
         <p>Nothing hidden, nothing rushed &mdash; just good ingredients, prepared the traditional Guyanese way.</p>
       </div>
       <div class="inside-grid">
-        <figure class="xv" data-xv="blackcake" aria-labelledby="xv1cap">
-          <svg viewBox="0 0 600 520" role="img" aria-labelledby="xv1t xv1d"><title id="xv1t">Exploded view of a slice of Guyanese black cake</title><desc id="xv1d">A slice of black cake surrounded by its ingredients: rum-soaked raisins, currants, prunes and cherries, browning, butter, brown sugar, eggs, flour, cinnamon, nutmeg, mixed spice, vanilla, citrus zest and rum.</desc></svg>
-          <figcaption id="xv1cap"><b>Guyanese Black Cake</b><span>Fruit soaked in rum for weeks, then baked low and slow with browning and warm spices.</span></figcaption>
+        <figure class="xv">
+          <div class="xv-stage"><img src="/clients/pene_bakes/images/inside-black-cake.jpg" alt="A slice of Guyanese black cake surrounded by its ingredients: rum, browning, eggs, butter, brown sugar, flour, cinnamon, nutmeg, orange zest, vanilla, dried fruit and cherries" loading="lazy" /><span class="xv-pill" style="left:26%;top:37%;--d:0ms">Rum</span><span class="xv-pill" style="left:44%;top:25%;--d:70ms">Browning</span><span class="xv-pill" style="left:67%;top:26%;--d:140ms">Eggs</span><span class="xv-pill" style="left:86%;top:39%;--d:210ms">Butter</span><span class="xv-pill" style="left:86%;top:56%;--d:280ms">Brown sugar</span><span class="xv-pill" style="left:82%;top:77%;--d:350ms">Flour</span><span class="xv-pill" style="left:75%;top:94%;--d:420ms">Cinnamon &amp; nutmeg</span><span class="xv-pill" style="left:56%;top:83%;--d:490ms">Citrus zest</span><span class="xv-pill" style="left:36%;top:93%;--d:560ms">Vanilla</span><span class="xv-pill" style="left:20%;top:86%;--d:630ms">Dried fruit</span><span class="xv-pill" style="left:15%;top:57%;--d:700ms">Cherries</span></div>
+          <figcaption><b>Guyanese Black Cake</b><span>Fruit soaked in rum for weeks, then baked low and slow with browning and warm spices.</span></figcaption>
         </figure>
-        <figure class="xv" data-xv="patties" aria-labelledby="xv2cap">
-          <svg viewBox="0 0 600 520" role="img" aria-labelledby="xv2t xv2d"><title id="xv2t">Exploded view of a patty</title><desc id="xv2d">A golden patty surrounded by its ingredients: flour, butter, salt and cold water for the pastry, and fillings of beef, chicken, turkey or vegetables seasoned with onion, garlic, thyme, scallion and hot pepper.</desc></svg>
-          <figcaption id="xv2cap"><b>Patties</b><span>Flaky hand-made pastry around a well-seasoned filling &mdash; beef, chicken, turkey or veggie.</span></figcaption>
+        <figure class="xv">
+          <div class="xv-stage"><img src="/clients/pene_bakes/images/inside-patties.jpg" alt="A round golden patty cut open, surrounded by flour, butter, salt, ice-cold water, beef, chicken, vegetables, onion, garlic, thyme, scallion and pepper" loading="lazy" /><span class="xv-pill" style="left:23%;top:30%;--d:0ms">Flour</span><span class="xv-pill" style="left:44%;top:22%;--d:70ms">Butter</span><span class="xv-pill" style="left:64%;top:24%;--d:140ms">Salt</span><span class="xv-pill" style="left:83%;top:35%;--d:210ms">Ice-cold water</span><span class="xv-pill" style="left:12%;top:54%;--d:280ms">Beef</span><span class="xv-pill" style="left:14%;top:79%;--d:350ms">Chicken</span><span class="xv-pill" style="left:32%;top:93%;--d:420ms">Veggie mix</span><span class="xv-pill" style="left:52%;top:90%;--d:490ms">Onion</span><span class="xv-pill" style="left:64%;top:93%;--d:560ms">Garlic</span><span class="xv-pill" style="left:76%;top:90%;--d:630ms">Thyme</span><span class="xv-pill" style="left:88%;top:84%;--d:700ms">Scallion</span><span class="xv-pill" style="left:88%;top:63%;--d:770ms">Pepper</span></div>
+          <figcaption><b>Patties</b><span>Flaky hand-made round pastry around a well-seasoned filling &mdash; beef, chicken, turkey or veggie.</span></figcaption>
         </figure>
       </div>
-      <p class="xv-note">Illustration. Ingredients shown are typical and may vary by batch &mdash; see each product for allergens.</p>
+      <p class="xv-note">Styled illustration. Ingredients shown are typical and may vary by batch &mdash; see each product for allergens.</p>
     </div>
   </section>
 
@@ -847,96 +850,12 @@
 })();
 </script>
 <script>
-/* Exploded ingredient views — scroll-driven, respects reduced motion */
+/* Ingredient labels reveal as each picture scrolls into view */
 (function(){
-  var NS = "http://www.w3.org/2000/svg";
-  var O = '#3a2414'; // outline ink
-  function dots(n, r, col, spread, seed){ var s='', a=seed||1; for(var i=0;i<n;i++){ a=(a*9301+49297)%233280; var x=(a/233280-.5)*spread; a=(a*9301+49297)%233280; var y=(a/233280-.5)*spread*.7; s+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+r+'" ry="'+(r*.75)+'" fill="'+col+'" stroke="'+O+'" stroke-width="1.2"/>'; } return s; }
-  var ART = {
-    raisins: dots(9,6,'#5b2a1a',44,3),
-    currants: dots(14,3.6,'#2a1410',40,7),
-    prunes: '<ellipse cx="-12" cy="2" rx="13" ry="10" fill="#3b1f2e" stroke="'+O+'" stroke-width="1.5"/><ellipse cx="11" cy="-4" rx="12" ry="9" fill="#4a2638" stroke="'+O+'" stroke-width="1.5"/><path d="M-18 0q6-4 12 0M6-6q5-3 10 0" stroke="#7a4a62" fill="none" stroke-width="1.5"/>',
-    cherries: '<path d="M-9 0q4-22 12-26M9 2q0-20-6-28" stroke="#3f6b2a" stroke-width="2.4" fill="none"/><circle cx="-10" cy="6" r="11" fill="#c0262d" stroke="'+O+'" stroke-width="1.5"/><circle cx="10" cy="8" r="11" fill="#d8323a" stroke="'+O+'" stroke-width="1.5"/><circle cx="-13" cy="2" r="3" fill="#ff9a9a"/>',
-    browning: '<rect x="-14" y="-18" width="28" height="36" rx="6" fill="#2b140a" stroke="'+O+'" stroke-width="1.6"/><rect x="-9" y="-26" width="18" height="9" rx="2" fill="#c9a36a" stroke="'+O+'" stroke-width="1.4"/><rect x="-14" y="-4" width="28" height="12" fill="#f3e2c0" stroke="'+O+'" stroke-width="1"/><text x="0" y="5" text-anchor="middle" font-size="7" font-weight="700" fill="#2b140a">BROWNING</text>',
-    butter: '<path d="M-24 -4l14-10h34l-14 10z" fill="#ffe9a3" stroke="'+O+'" stroke-width="1.5"/><path d="M-24 -4h34v18h-34z" fill="#ffd86b" stroke="'+O+'" stroke-width="1.5"/><path d="M10 -4l14-10v18l-14 10z" fill="#f2c84f" stroke="'+O+'" stroke-width="1.5"/>',
-    sugar: '<path d="M-26 0h52q-4 20-26 20t-26-20z" fill="#e9dcc6" stroke="'+O+'" stroke-width="1.5"/><path d="M-22 0q10-18 22-16t22 16z" fill="#a86a2c" stroke="'+O+'" stroke-width="1.3"/>'+dots(6,1.5,'#c98a4a',26,11),
-    eggs: '<ellipse cx="-10" cy="2" rx="12" ry="16" fill="#f6ead6" stroke="'+O+'" stroke-width="1.5"/><ellipse cx="12" cy="6" rx="11" ry="14" fill="#efd9b8" stroke="'+O+'" stroke-width="1.5"/>',
-    flour: '<path d="M-20 22v-30q0-12 8-14l4-6h16l4 6q8 2 8 14v30z" fill="#f7f1e3" stroke="'+O+'" stroke-width="1.6"/><path d="M-10 -28q10 6 20 0" stroke="'+O+'" fill="none" stroke-width="1.4"/><text x="0" y="10" text-anchor="middle" font-size="9" font-weight="700" fill="#8a6a3a">FLOUR</text>',
-    cinnamon: '<g transform="rotate(-20)"><rect x="-26" y="-9" width="52" height="9" rx="4" fill="#a0522d" stroke="'+O+'" stroke-width="1.4"/><rect x="-22" y="3" width="46" height="9" rx="4" fill="#8b4513" stroke="'+O+'" stroke-width="1.4"/></g>',
-    nutmeg: '<circle cx="-8" cy="2" r="13" fill="#9a6034" stroke="'+O+'" stroke-width="1.5"/><path d="M-16-4q8 4 16-2M-18 6q10 4 20-2" stroke="#6b3f1e" fill="none" stroke-width="1.3"/><path d="M8 10q10-14 22-4q-10 12-22 4z" fill="#c47a3c" stroke="'+O+'" stroke-width="1.3"/>',
-    vanilla: '<path d="M-26 14q24-14 52-30" stroke="#2a170c" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M-20 10q20-11 42-23" stroke="#5a3a20" stroke-width="1.2" fill="none"/><path d="M20 -6q8 2 6 10q-6 0-6-10z" fill="#e8f0c8" stroke="'+O+'" stroke-width="1.2"/>',
-    zest: '<path d="M-24 4q10-20 22-6t22-8q-6 22-22 12t-22 2z" fill="#f39c1f" stroke="'+O+'" stroke-width="1.5"/><path d="M-6 14q12-12 26-4" stroke="#7bb02a" stroke-width="3" fill="none" stroke-linecap="round"/>',
-    rum: '<path d="M-6-30h12v10q10 6 10 18v30h-32v-30q0-12 10-18z" fill="#6b2e10" stroke="'+O+'" stroke-width="1.6"/><rect x="-7" y="-36" width="14" height="7" rx="2" fill="#1f1208" stroke="'+O+'" stroke-width="1.2"/><rect x="-13" y="2" width="26" height="14" fill="#f3e2c0" stroke="'+O+'" stroke-width="1"/><text x="0" y="12" text-anchor="middle" font-size="8" font-weight="700" fill="#6b2e10">RUM</text>',
-    salt: '<path d="M-12 24v-30q0-10 12-12q12 2 12 12v30z" fill="#e8eef2" stroke="'+O+'" stroke-width="1.5"/><path d="M-12-6q0-12 12-14q12 2 12 14z" fill="#b8c4cc" stroke="'+O+'" stroke-width="1.5"/><circle cx="-4" cy="-12" r="1.5" fill="'+O+'"/><circle cx="4" cy="-12" r="1.5" fill="'+O+'"/><circle cx="0" cy="-16" r="1.5" fill="'+O+'"/>',
-    water: '<path d="M0-26q18 24 18 34a18 18 0 0 1-36 0q0-10 18-34z" fill="#8fd0ef" stroke="'+O+'" stroke-width="1.6"/><path d="M-8 6q0 8 8 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
-    beef: '<path d="M-24 0q2-18 22-18q24 0 26 16q2 18-22 20q-26 2-26-18z" fill="#b5413c" stroke="'+O+'" stroke-width="1.5"/>'+dots(8,2.6,'#d9706a',36,5),
-    chicken: '<path d="M-6 8q-18 4-20-10q0-16 18-16q16 0 18 14z" fill="#e9a35b" stroke="'+O+'" stroke-width="1.5"/><path d="M8 0l14 10" stroke="#f3ead8" stroke-width="6" stroke-linecap="round"/><circle cx="24" cy="10" r="4" fill="#f3ead8" stroke="'+O+'" stroke-width="1.2"/><circle cx="21" cy="15" r="4" fill="#f3ead8" stroke="'+O+'" stroke-width="1.2"/>',
-    turkey: '<path d="M-24 6q-2-20 24-22q26 2 24 22q-4 12-24 12t-24-12z" fill="#d9b48a" stroke="'+O+'" stroke-width="1.5"/>'+dots(7,2.4,'#b88a5a',34,9),
-    veggie: '<circle cx="-12" cy="4" r="9" fill="#e8a33a" stroke="'+O+'" stroke-width="1.4"/><rect x="0" y="-10" width="14" height="14" rx="2" fill="#f2d36b" stroke="'+O+'" stroke-width="1.4"/><circle cx="12" cy="10" r="5" fill="#6fb04a" stroke="'+O+'" stroke-width="1.3"/><circle cx="2" cy="12" r="5" fill="#6fb04a" stroke="'+O+'" stroke-width="1.3"/><path d="M-20-14l10 8" stroke="#e86f2a" stroke-width="5" stroke-linecap="round"/>',
-    onion: '<path d="M0-24q4 8 4 10q20 6 18 22q-4 18-22 18t-22-18q-2-16 18-22q0-2 4-10z" fill="#c9a0d6" stroke="'+O+'" stroke-width="1.5"/><path d="M0-12q-12 10-10 30M0-12q12 10 10 30" stroke="#8e5aa0" fill="none" stroke-width="1.3"/>',
-    garlic: '<path d="M0-24q2 6 2 8q16 6 16 22q-2 16-18 16t-18-16q0-16 16-22q0-2 2-8z" fill="#f6f1e6" stroke="'+O+'" stroke-width="1.5"/><path d="M0-14v34M-9-6q-4 12 0 24M9-6q4 12 0 24" stroke="#cfc4ad" fill="none" stroke-width="1.3"/>',
-    thyme: '<path d="M-20 18q14-18 38-38" stroke="#5a7a3a" stroke-width="2" fill="none"/>'+(function(){var s='';for(var i=0;i<6;i++){var t=i/5,x=-18+t*36,y=16-t*34;s+='<ellipse cx="'+(x-4)+'" cy="'+(y-3)+'" rx="4" ry="2.2" fill="#7aa34a" transform="rotate(-40 '+(x-4)+' '+(y-3)+')"/><ellipse cx="'+(x+4)+'" cy="'+(y+3)+'" rx="4" ry="2.2" fill="#7aa34a" transform="rotate(-40 '+(x+4)+' '+(y+3)+')"/>';}return s;})(),
-    scallion: '<path d="M-22 14l40-26" stroke="#f4f1e2" stroke-width="7" stroke-linecap="round"/><path d="M4-4l20-14M6 0l22-10M2-8l16-18" stroke="#4f9a3a" stroke-width="4" stroke-linecap="round"/>',
-    pepper: '<path d="M-14 0q0-16 14-16t14 16q0 18-14 20t-14-20z" fill="#f0b21a" stroke="'+O+'" stroke-width="1.5"/><path d="M0-16q0-8 6-10" stroke="#3f6b2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-6-8q-4 8 0 18" stroke="#ffd96a" stroke-width="2" fill="none"/>'
-  };
-  var CENTER = {
-    blackcake: '<g><path d="M-120 40 L60 -70 L130 30 Z" fill="#3a1d12" stroke="'+O+'" stroke-width="2.5"/><path d="M-120 40 L130 30 L130 70 L-120 82 Z" fill="#2a140b" stroke="'+O+'" stroke-width="2.5"/><path d="M60 -70 L130 30 L130 70 L60 -32 Z" fill="#4a2616" stroke="'+O+'" stroke-width="2"/><g transform="translate(48,-4) scale(.42,.22)">'+dots(22,3.2,'#6a1c14',220,29)+'</g><g transform="translate(5,58) scale(1.05,.26)">'+dots(30,2.8,'#8a2a1e',210,17)+'</g><circle cx="62" cy="-78" r="9" fill="#d8323a" stroke="'+O+'" stroke-width="1.5"/></g>',
-    patties: '<g><path d="M-120 30 Q-120 -80 0 -80 Q120 -80 120 30 Z" fill="#e7a84a" stroke="'+O+'" stroke-width="2.5"/><path d="M-120 30 Q-120 -80 0 -80 Q120 -80 120 30" fill="none" stroke="#f6c46a" stroke-width="6" opacity=".6" transform="translate(0,8) scale(.92)"/><path d="M-122 30 H122" stroke="'+O+'" stroke-width="2.5"/>'+(function(){var s='';for(var i=0;i<15;i++){var a=Math.PI*(1-i/14),x=Math.cos(a)*112,y=30-Math.sin(a)*104;s+='<path d="M'+(x*0.86).toFixed(1)+' '+(30-(30-y)*0.86).toFixed(1)+'L'+x.toFixed(1)+' '+y.toFixed(1)+'" stroke="#a8641e" stroke-width="3" stroke-linecap="round"/>';}return s;})()+'<ellipse cx="-30" cy="-30" rx="26" ry="10" fill="#fff3cf" opacity=".5"/></g>'
-  };
-  var SETS = {
-    blackcake: [
-      ['raisins','Raisins',90,70],['currants','Currants',210,40],['prunes','Prunes',340,40],['cherries','Cherries',460,62],
-      ['rum','Rum',548,160],['browning','Browning',560,280],['zest','Citrus zest',540,400],
-      ['vanilla','Vanilla',440,470],['nutmeg','Nutmeg & mixed spice',300,488],['cinnamon','Cinnamon',160,470],
-      ['flour','Flour',58,400],['eggs','Eggs',42,282],['butter','Butter',52,166],['sugar','Brown sugar',150,160]
-    ],
-    patties: [
-      ['flour','Flour',90,70],['butter','Butter',220,40],['salt','Salt',360,40],['water','Ice-cold water',490,70],
-      ['beef','Beef',552,190],['chicken','Chicken',556,320],['turkey','Turkey',500,440],
-      ['veggie','Veggie mix',370,488],['onion','Onion',230,488],['garlic','Garlic',100,440],
-      ['thyme','Thyme',44,320],['scallion','Scallion',48,190],['pepper','Hot pepper',300,150]
-    ]
-  };
-  var CX = 300, CY = 285;
-  var stages = [];
-  document.querySelectorAll('.xv').forEach(function(fig){
-    var key = fig.getAttribute('data-xv'), svg = fig.querySelector('svg'), items = [];
-    var c = document.createElementNS(NS,'g'); c.setAttribute('class','xv-center'); c.setAttribute('transform','translate('+CX+' '+(CY+4)+')'); c.innerHTML = CENTER[key]; svg.appendChild(c);
-    SETS[key].forEach(function(it){
-      var g = document.createElementNS(NS,'g'); g.setAttribute('class','xv-item');
-      var leader = document.createElementNS(NS,'line'); leader.setAttribute('class','xv-leader');
-      leader.setAttribute('x1',CX); leader.setAttribute('y1',CY); leader.setAttribute('x2',it[2]); leader.setAttribute('y2',it[3]);
-      svg.insertBefore(leader, c);
-      g.innerHTML = '<g class="xv-art">'+ART[it[0]]+'</g><text class="xv-label" y="'+(it[3] > CY ? -34 : 44)+'" text-anchor="middle">'+it[1]+'</text>';
-      svg.appendChild(g);
-      items.push({g:g, leader:leader, x:it[2], y:it[3]});
-    });
-    stages.push({fig:fig, items:items, center:c});
-  });
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function ease(t){ t = t<0?0:t>1?1:t; return t*t*(3-2*t); }
-  function draw(){
-    var vh = window.innerHeight;
-    stages.forEach(function(s){
-      var r = s.fig.getBoundingClientRect();
-      var p = reduce ? 1 : ease((vh*0.98 - r.top) / (vh*0.72));
-      s.items.forEach(function(it, i){
-        var lag = Math.min(1, Math.max(0, p*1.25 - (i%5)*0.05));
-        var x = CX + (it.x-CX)*lag, y = CY + (it.y-CY)*lag, sc = 0.45 + 0.55*lag;
-        it.g.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+sc.toFixed(3)+')');
-        it.g.style.opacity = (0.15 + 0.85*lag).toFixed(2);
-        it.g.querySelector('.xv-label').style.opacity = lag > .85 ? 1 : 0;
-        it.leader.style.opacity = (lag*0.5).toFixed(2);
-      });
-      s.center.setAttribute('transform','translate('+CX+' '+(CY+4)+') scale('+(1 - 0.12*p).toFixed(3)+')');
-    });
-    ticking = false;
-  }
-  var ticking = false;
-  function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(draw); } }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize', onScroll);
-  draw();
+  var figs = document.querySelectorAll('.xv');
+  if (!('IntersectionObserver' in window)) { figs.forEach(function(f){ f.classList.add('on'); }); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, {threshold: 0.35});
+  figs.forEach(function(f){ io.observe(f); });
 })();
 </script>
 
